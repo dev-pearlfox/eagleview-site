@@ -454,6 +454,11 @@
   .info-btn:hover, .info-btn:focus-visible { border-color: var(--info-red-dark); color: var(--info-red-dark); outline: none; }
   .node.teal .info-btn:hover, .node.teal .info-btn:focus-visible { border-color: var(--info-red-dark); color: var(--info-red-dark); }
 
+  /* The i button inside a pill (8 · Before launch): white on the coloured pill, a little bigger than the one in a checklist row. */
+  .pill-label.pill-with-info { display: inline-flex; align-items: center; gap: 10px; }
+  .pill-with-info .info-btn { margin-top: 0; width: 20px; height: 20px; font-size: 12px; border-color: #fff; color: #fff; }
+  .pill-with-info .info-btn:hover, .pill-with-info .info-btn:focus-visible,
+  .node.teal .pill-with-info .info-btn:hover, .node.teal .pill-with-info .info-btn:focus-visible { background: #fff; border-color: #fff; color: var(--teal); }
   .info-modal-overlay {
     position: fixed; inset: 0;
     background: rgba(36,26,14,0.45);
@@ -482,6 +487,19 @@
   .sub-list { list-style: none; margin: 22px 0 0; padding: 0; }   /* top margin = room for the close button */
   .sub-list li { display: grid; grid-template-columns: minmax(0, 1fr) 10em minmax(0, 1.3fr); align-items: center; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--cream); }
   .sub-list li:last-child { border-bottom: 0; }
+  /* The legal documents popup: a wide table. Six columns; the last one is the same dot-slider the app parts list uses. */
+  .info-modal:has(.legal-table) { max-width: 1240px; width: 96vw; max-height: 94vh; padding: 20px 24px; overflow-x: auto; }
+  .legal-table { width: 100%; min-width: 1020px; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; color: var(--cream); }
+  .legal-table th { text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-dim); padding: 0 12px 8px 0; border-bottom: 2px solid var(--line); }
+  .legal-table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.4; }
+  .legal-table td.lt-num { font-family: 'IBM Plex Mono', monospace; color: var(--cream-dim); width: 34px; }
+  .legal-table td.lt-name { font-weight: 600; width: 15%; }
+  .legal-table td.lt-text { color: var(--cream-dim); font-size: 13px; width: 20%; }
+  .legal-table td.lt-status { width: 190px; padding-right: 4px; }
+  .legal-table tr.lt-group td { border-bottom: 0; padding: 16px 0 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-dim); }
+  .legal-table tr.lt-group:first-child td { padding-top: 0; }
+  .lt-step { display: block; text-align: center; margin-top: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: var(--orange-text, var(--cream-dim)); }
+  .all-done .lt-step { color: var(--teal-check); }
   .sub-badge { flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 2px 10px; border-radius: 999px; background: var(--orange-card); border: 1px solid var(--orange-edge); color: var(--orange-check); }
   .sub-badge.done { background: var(--teal-card); border-color: var(--teal-edge); color: var(--teal-check); }
   /* Read-only slider after the step name: four stops, the knob on the current one. It stretches with the popup's width. */
@@ -703,7 +721,7 @@
     <div class="node left teal">
       <div class="dot-col"><div class="dot"></div></div>
       <div class="content">
-        <span class="pill-label">8 · Before launch</span>
+        <span class="pill-label pill-with-info">8 · Before launch<button class="info-btn" type="button" data-info-key="legal-docs" aria-label="See all legal documents and their status">i</button></span>
         <div class="card">
           <div class="card-title">Privacy and data claims</div>
           <div class="check-list">
@@ -858,8 +876,8 @@
     ['License', 'Development'], ['Log bug fix', 'Development']
   ];
   // One read-only slider per part: four stops (the steps), the knob on the current step, the track filled up to it.
-  function sliderHtml(at) {
-    var stops = APP_STEPS.map(function (_, k) { return '<i class="sub-stop' + (k <= at ? ' on' : '') + '" style="--i:' + k + '"></i>'; }).join('');
+  function sliderHtml(at, steps) {
+    var stops = (steps || APP_STEPS).map(function (_, k) { return '<i class="sub-stop' + (k <= at ? ' on' : '') + '" style="--i:' + k + '"></i>'; }).join('');
     return '<span class="sub-slider" style="--at:' + at + '"><i class="sub-fill"></i>' + stops + '<i class="sub-knob"></i></span>';
   }
   function appPartsHtml() {
@@ -873,7 +891,54 @@
     }).join('');
     return '<ul class="sub-list">' + rows + '</ul>';
   }
+  // Legal documents Eagle View needs, and where each one stands (updated 2026-11-22).
+  // To update: change the step word to one of LEGAL_STEPS; the popup rebuilds from this array.
+  // Each group is [heading, [name, step, purpose, who needs it, what goes wrong without it]...]. The number in front of a name is its place in the list.
+  var LEGAL_STEPS = ['Missing', 'Drafting', 'Review', 'Done'];
+  var LEGAL_DOCS = [
+    ['Needed: public', [
+      ['Privacy Policy', 'Review', 'What data we keep, why, and how to delete it', 'Every user; Google, Microsoft, Atlassian and Slack reviewers', 'Sign-in apps get rejected; fines under GDPR and India\u2019s DPDP Act'],
+      ['Terms of Service', 'Review', 'Rules of use, liability limit, ending use', 'Every user; our lawyer', 'No limit on our liability; weak position in a dispute'],
+      ['Installer license (EULA)', 'Drafting', 'The license shown when installing', 'Windows users; Microsoft Store review', 'Installer shows old trial and payment wording that is wrong'],
+      ['Security contact page', 'Drafting', 'Where to report a security problem', 'Security researchers; company security teams', 'Bugs get reported in public; fails buyer checks'],
+      ['Third-party notices', 'Done', 'Licenses of the open-source parts we ship', 'Open-source authors (a legal duty); company buyers', 'Breaking open-source license terms']
+    ]],
+    ['Needed: company buyers', [
+      ['Data Processing Agreement', 'Missing', 'Contract for company staff data', 'Company buyers (GDPR rule)', 'Companies refuse to buy or install'],
+      ['Sub-processor list', 'Drafting', 'Who handles data for us, and where', 'Company buyers; privacy officers', 'Security questionnaire cannot be answered'],
+      ['Security summary', 'Drafting', 'How we protect data (ServiceNow only so far)', 'Company IT and security teams', 'Long questionnaires and slow sales'],
+      ['Admin guide', 'Drafting', 'How IT approves and removes the app', 'Company IT admins', 'IT blocks the install'],
+      ['Data request process', 'Drafting', 'How a person asks to see or delete data', 'Users; data regulators', 'Missed 30-day deadline; fines'],
+      ['Custom-work terms', 'Missing', 'Contract for paid custom features', 'Customers who order custom work; us', 'Fights over scope, price and who owns the code'],
+      ['Support and SLA terms', 'Missing', 'Support hours and response times', 'Company buyers', 'Customers expect more than we can give']
+    ]],
+    ['Needed: our own records', [
+      ['Record of processing', 'Drafting', 'Internal list of the data we handle', 'Data regulators (GDPR Art. 30); us', 'Cannot prove compliance in an audit'],
+      ['Breach response plan', 'Missing', 'Steps to take if data leaks', 'Us; regulators; affected users', 'Late notice (72-hour rule): fines and lost trust'],
+      ['Data retention schedule', 'Drafting', 'How long each kind of data is kept', 'Us; users; regulators', 'Data kept forever; policy claims cannot be proven']
+    ]],
+    ['Only if it applies', [
+      ['Cookie policy', 'Missing', 'Only if the website sets tracking cookies', 'Website visitors in the EU', 'Fines if we track without consent'],
+      ['Trademark notice', 'Drafting', '\u201cNot affiliated with\u201d wording', 'Brand owners (Microsoft, ServiceNow and others)', 'Trademark complaint; listing taken down'],
+      ['Refund policy', 'Done', 'Not needed: nothing is sold (old purchases keep old terms)', 'Customers who bought before', 'Dispute from an old buyer']
+    ]]
+  ];
+  function legalDocsHtml() {
+    var n = 0, last = LEGAL_STEPS.length - 1;
+    var head = '<thead><tr><th>#</th><th>Document</th><th>Purpose</th><th>Who needs it</th><th>If we do not have it</th><th>Status</th></tr></thead>';
+    var rows = LEGAL_DOCS.map(function (g) {
+      return '<tr class="lt-group"><td colspan="6">' + g[0] + '</td></tr>' + g[1].map(function (d) {
+        n += 1;
+        var at = LEGAL_STEPS.indexOf(d[1]);
+        return '<tr class="' + (at === last ? 'all-done' : '') + '"><td class="lt-num">' + n + '</td><td class="lt-name">' + d[0] + '</td>' +
+          '<td class="lt-text">' + d[2] + '</td><td class="lt-text">' + d[3] + '</td><td class="lt-text">' + d[4] + '</td>' +
+          '<td class="lt-status"><span role="img" aria-label="' + d[0] + ': ' + d[1] + '">' + sliderHtml(at, LEGAL_STEPS) + '</span><span class="lt-step">' + d[1] + '</span></td></tr>';
+      }).join('');
+    }).join('');
+    return '<table class="legal-table">' + head + '<tbody>' + rows + '</tbody></table>';
+  }
   var INFO_CONTENT = {
+    'legal-docs': { title: '', body: legalDocsHtml() },
     'p1-0': { title: '', body: appPartsHtml() },
     'p6-1': {
       title: 'Windows code-signing cert',
