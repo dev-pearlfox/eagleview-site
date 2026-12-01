@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Eagle View — License</title>
-<meta name="description" content="Buy an Eagle View license for yourself or for your whole company — activate the app on your Mac or Windows PC."/>
+<meta name="description" content="Eagle View is free for everyone. Confirm your email address with a one-time code inside the app on your Mac or Windows PC, or ask about custom features for your company."/>
 <meta name="robots" content="noindex,follow"/>
 <link rel="canonical" href="https://eagleview.pearlfox.io/eagleview_payment.html"/>
 
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Eagle View"/>
 <meta property="og:title" content="Eagle View — License"/>
-<meta property="og:description" content="Buy an Eagle View license for yourself or for your whole company — activate the app on your Mac or Windows PC."/>
+<meta property="og:description" content="Eagle View is free for everyone. Confirm your email address with a one-time code inside the app on your Mac or Windows PC, or ask about custom features for your company."/>
 <meta property="og:url" content="https://eagleview.pearlfox.io/eagleview_payment.html"/>
 <meta property="og:image" content="https://eagleview.pearlfox.io/social-card.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -28,12 +28,11 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Eagle View — License"/>
-<meta name="twitter:description" content="Buy an Eagle View license for yourself or for your whole company — activate the app on your Mac or Windows PC."/>
+<meta name="twitter:description" content="Eagle View is free for everyone. Confirm your email address with a one-time code inside the app on your Mac or Windows PC, or ask about custom features for your company."/>
 <meta name="twitter:image" content="https://eagleview.pearlfox.io/social-card.png"/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="fonts/inter.css"/>
 <!-- Shared design tokens, keyframes, nav lockup, panel effects, and chip
      styles live in one file so both home + payment pages stay in sync. -->
 <link rel="stylesheet" href="eagleview-shared.css"/>
@@ -53,53 +52,28 @@
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="inner">
     <div class="col-form">
-      <div class="badge"><span class="bdot"></span>One-Time Payment</div>
-      <h1>Unlock your<span class="grad">full license</span></h1>
+      <div class="badge"><span class="bdot"></span>Free for everyone</div>
+      <h1>Eagle View is<span class="grad">free</span></h1>
       <p class="sub"><span id="tw"></span><span class="cur"></span></p>
 
-      <!-- One tab bar for all three views: the script moves it into the .seg-slot of the view that is showing. -->
+      <!-- One tab bar for both views: the script moves it into the .seg-slot of the view that is showing. -->
       <div class="seg-slot">
       <div class="seg" role="tablist" aria-label="License type">
         <span class="seg-pill" id="segPill" aria-hidden="true"></span>
         <button type="button" role="tab" id="tabInd" aria-selected="true" aria-controls="individualView">Individual</button>
-        <button type="button" role="tab" id="tabSt" aria-selected="false" aria-controls="studentView" tabindex="-1">Student</button>
         <button type="button" role="tab" id="tabCo" aria-selected="false" aria-controls="companyView" tabindex="-1">Company</button>
       </div>
       </div>
 
       <div class="card">
-        <!-- Plan cards are rendered from the PLANS array in JS (see renderPlans below) —
-             prices live in exactly one place now, so changing them is a one-line edit
-             instead of hunting through three synchronised sources. -->
-        <div class="plans" role="radiogroup" aria-label="Choose license duration" id="plansRoot">
-          <div class="plan-sel-indicator" id="planSelInd" aria-hidden="true"></div>
-        </div>
-        <!-- Coupon box: shows a button first; clicking it swaps the button for the input and Apply
-             (see the coupon script at the bottom). The button is the same size as the input row. -->
-        <button type="button" class="coupon-toggle" id="couponToggle" aria-expanded="false" aria-controls="couponRow">Have a coupon code?</button>
-        <div class="coupon-row" id="couponRow" hidden>
-          <input class="inp" id="buyCoupon" type="text" placeholder="Coupon code (optional)" autocomplete="off" spellcheck="false" oninput="onCouponInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCoupon();}"/>
-          <button type="button" class="coupon-apply-btn" onclick="applyCoupon()">Apply</button>
-        </div>
-        <div class="mid-ok" id="couponOk"><div class="mid-dot"></div><span>Coupon applied</span></div>
-        <div class="err" id="couponErr">Invalid coupon code.</div>
-        <div class="plan" id="hpCard" data-days="90" role="button" tabindex="0" aria-pressed="false" aria-label="3 Months plan, unlocked by your coupon code">
-          <div class="plan-left"><div class="plan-dur">3 Months</div><div class="plan-desc" id="hpDesc">Unlocked by your coupon code</div></div>
-          <div class="plan-right"><div class="hp-price" id="hpPrice"></div></div>
-          <div class="radio" aria-hidden="true"></div>
-        </div>
-        <div class="divider"></div>
-        <div id="buyForm">
-          <div class="email-row"><input class="inp" id="buyEmail" type="email" placeholder="your@email.com" autocomplete="email"/></div>
-          <p class="hint" id="emailPrefillHint" style="display:none;margin-top:-4px">Filled in from your Eagle View sign-in. The license key is sent to this address.</p>
-          <div class="mid-ok" id="buyMidOk"><div class="mid-dot"></div><span>Machine ID detected — <strong>key bound to this device</strong></span></div>
-          <div id="buyMidManual"><input class="inp" id="buyMachineId" type="text" placeholder="Paste Machine ID from Eagle View" autocomplete="off" spellcheck="false"/><p class="hint">Eagle View → ⓘ About → <strong>Copy Machine ID</strong></p></div>
-          <div class="err" id="buyErr"></div>
-          <button class="pay-btn" id="buyBtn" onclick="startPayment()">Pay now →</button>
-          <p class="trust">🔒 Razorpay · Machine-bound license key</p>
-        </div>
-        <div class="success" id="buySuccess"><div class="success-icon">✉️</div><div class="success-title">Check your inbox</div><div class="success-msg">Key is on its way.<br>Eagle View → Activate License.</div></div>
-        <div class="footer-links"><a href="/">Product</a><a href="/privacy.html">Privacy</a><a href="mailto:dev@pearlfox.io">Support</a></div>
+        <ol class="co-steps">
+          <li><strong>Open Eagle View.</strong> Sign in with Outlook or Gmail and finish the short tour.</li>
+          <li><strong>Check your inbox.</strong> We email a six-digit code to the address you signed in with. Nothing yet? Look in your spam folder.</li>
+          <li><strong>Type the code.</strong> That confirms your address. It stays confirmed on that computer for one year.</li>
+          <li><strong>Confirm again after a year.</strong> We send a new code. It costs nothing, and we send no reminder email.</li>
+        </ol>
+        <p class="hint">Students, individuals and companies all use Eagle View free, in the same way. Need custom features for your company? See the Company tab.</p>
+        <div class="footer-links"><a href="/">Product</a><a href="/privacy.html">Privacy</a><a href="mailto:admin@pearlfox.io">Support</a></div>
       </div>
     </div>
 
@@ -122,118 +96,29 @@
   </div>
 </main>
 
-<!-- Student view: a student applies here with a proof of enrolment (uploaded), pays Rs 500, and the owner then approves
-     (the key is emailed) or rejects (the payment is refunded). Shown by the tab script at the bottom, which also moves the
-     shared tab bar and screenshot panel into it. The form is wired by eagleview_student_form.js. -->
-<main class="wrap" id="studentView" role="tabpanel" aria-labelledby="tabSt" hidden>
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <div class="inner">
-    <div class="col-form">
-      <div class="badge"><span class="bdot"></span>Student license &middot; Annual</div>
-      <h1>Eagle View<span class="grad">for students</span></h1>
-      <p class="sub">For students at a college or university. One year, renewable.</p>
-      <div class="seg-slot"></div>
-      <div class="card">
-        <div class="st-paid" id="stPaid" role="status" hidden>
-          <strong>Payment received. Thank you.</strong>
-          We are checking your proof and will email your license key within 1 working day. If we cannot approve it, your &#8377;500 is refunded in full.
-        </div>
-        <div class="co-price">
-          <div class="co-amt">&#8377;500<span> / year</span></div>
-          <div class="co-tax">GST included &middot; renew every year with a fresh proof &middot; for your own study</div>
-        </div>
-        <div class="divider"></div>
-        <ol class="co-steps">
-          <li><strong>Apply.</strong> Enter your details and upload a proof that you are currently enrolled.</li>
-          <li><strong>Pay &#8377;500</strong> online by card, UPI or net banking.</li>
-          <li><strong>We check your proof</strong> within 1 working day.</li>
-          <li><strong>Approved:</strong> your license key is emailed to you. <strong>Not approved:</strong> your &#8377;500 is refunded in full.</li>
-        </ol>
-        <button type="button" class="pay-btn" id="stRequest" aria-expanded="false" aria-controls="stForm" disabled>Apply for a student license</button>
-        <form id="stForm" class="co-form" novalidate hidden>
-          <div class="fld">
-            <input class="inp" id="stName" type="text" placeholder="Full name" autocomplete="name" maxlength="80" aria-required="true" aria-describedby="stName-e"/>
-            <p class="fe" id="stName-e"></p>
-          </div>
-          <div class="fld">
-            <input class="inp" id="stInst" type="text" placeholder="College or university" autocomplete="organization" maxlength="120" aria-required="true" aria-describedby="stInst-e"/>
-            <p class="fe" id="stInst-e"></p>
-          </div>
-          <div class="fld">
-            <div class="cb" id="stCountryBox">
-              <input class="inp" id="stCountry" type="text" role="combobox" placeholder="Country" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="stCountryList" aria-label="Country" aria-required="true" aria-describedby="stCountry-e"/>
-              <span class="cb-chev" aria-hidden="true"></span>
-              <ul class="cb-list" id="stCountryList" role="listbox" aria-label="Countries" hidden></ul>
-            </div>
-            <p class="fe" id="stCountry-e"></p>
-          </div>
-          <div class="fld">
-            <input class="inp" id="stEmail" type="email" placeholder="Your email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-required="true" aria-describedby="stEmail-e"/>
-            <p class="fe" id="stEmail-e"></p>
-          </div>
-          <p class="hint" id="stEmailHint">Use the email you sign in to Eagle View with. The license key is sent to this address.</p>
-          <div class="mid-ok" id="stMidOk"><div class="mid-dot"></div><span>Machine ID detected &mdash; <strong>key bound to this device</strong></span></div>
-          <div class="fld" id="stMachineFld">
-            <input class="inp" id="stMachine" type="text" placeholder="Machine ID" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="36" aria-required="true" aria-describedby="stMachine-e"/>
-            <p class="fe" id="stMachine-e"></p>
-            <p class="hint">Open Eagle View, go to the license window, and copy the Machine ID. Opening this page from the app's Buy button fills it in for you.</p>
-          </div>
-          <div class="fld">
-            <div class="st-need" role="note">
-              <p class="st-need-h">What to upload</p>
-              <ul class="st-need-l">
-                <li>Student ID card</li>
-                <li>Bonafide or enrolment letter</li>
-                <li>This term's fee receipt</li>
-              </ul>
-              <p class="st-need-n">Any one of these is enough. It must show your <strong>name</strong>, your <strong>college or university</strong> and a <strong>date that is still valid</strong>. Use a clear photo or scan of the whole document, so every word can be read.</p>
-            </div>
-            <div class="st-drop" id="stDrop">
-              <input type="file" id="stFile" class="st-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" tabindex="-1" aria-describedby="stFile-e"/>
-              <button type="button" class="st-pick" id="stPick">Choose proof of enrolment</button>
-              <span class="st-info" id="stFileInfo">PDF, JPG or PNG, up to 5 MB. You can also drop the file here.</span>
-              <button type="button" class="st-clear" id="stClear" hidden>Remove</button>
-            </div>
-            <p class="fe" id="stFile-e"></p>
-          </div>
-          <div class="fld">
-            <label class="chk"><input type="checkbox" id="stConsent" aria-describedby="stConsent-e"/><span>I confirm that I am currently enrolled at this college or university, that I will use Eagle View for my own study, and that the details and proof I give are correct.</span></label>
-            <p class="fe" id="stConsent-e"></p>
-          </div>
-          <div class="err" id="stErr" role="alert"></div>
-          <button type="submit" class="pay-btn" id="stBtn">Continue to payment</button>
-          <p class="hint co-hint">Your proof is used only to check that you are a student. It is stored privately and deleted 30 days after we decide. See the <a href="/privacy.html">Privacy</a> page. Questions: <strong>dev@pearlfox.io</strong>.</p>
-        </form>
-        <p class="hint co-hint" id="stNoJs">This form needs JavaScript. Or write to <strong>dev@pearlfox.io</strong>.</p>
-        <div class="footer-links"><a href="/">Product</a><a href="/privacy.html">Privacy</a><a href="mailto:dev@pearlfox.io">Support</a></div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<!-- Company view: static content only (no payment script). A company asks for an invoice by
+<!-- Company view: static content only (no payment script). A company asks for custom features by
      email; nothing is collected by this page. Shown by the tab script at the bottom. -->
 <main class="wrap" id="companyView" role="tabpanel" aria-labelledby="tabCo" hidden>
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="inner">
     <div class="col-form">
-      <div class="badge"><span class="bdot"></span>Company license &middot; Annual</div>
-      <h1>License your<span class="grad">whole company</span></h1>
-      <p class="sub">One annual license for every employee at your company. We send an invoice, you pay it online.</p>
+      <div class="badge"><span class="bdot"></span>Custom features &middot; For companies</div>
+      <h1>Custom features<span class="grad">for your company</span></h1>
+      <p class="sub">Eagle View is free for your whole company. If you need features built just for your company, tell us what you need and we send a quote.</p>
       <div class="seg-slot"></div>
       <div class="card">
         <div class="co-price">
-          <div class="co-amt">&#8377;28,999<span> / year</span></div>
-          <div class="co-tax">GST included &middot; any number of employees &middot; one email domain</div>
+          <div class="co-amt">By quote</div>
+          <div class="co-tax">A one-time build fee and a yearly maintenance fee &middot; GST invoice &middot; one email domain</div>
         </div>
         <div class="divider"></div>
         <ol class="co-steps">
-          <li><strong>Request an invoice.</strong> Enter your company details below and send them to us by email.</li>
-          <li><strong>Receive the invoice.</strong> We email you an invoice for &#8377;28,999, GST included.</li>
-          <li><strong>Pay online.</strong> Pay the invoice by card, UPI or net banking.</li>
-          <li><strong>We set you up within 1 working day</strong> after payment. Your employees then activate Eagle View with their company email address.</li>
+          <li><strong>Request a quote.</strong> Enter your company details below and describe what you need in the email.</li>
+          <li><strong>Receive the quote.</strong> We email you the build fee and the yearly maintenance fee, with a GST invoice.</li>
+          <li><strong>Approve and pay by bank transfer.</strong> The invoice shows our bank details and the payment steps.</li>
+          <li><strong>We build it.</strong> The features are turned on for everyone with an email address on your company domain.</li>
         </ol>
-        <button type="button" class="pay-btn" id="coRequest" aria-expanded="false" aria-controls="coForm">Request an invoice</button>
+        <button type="button" class="pay-btn" id="coRequest" aria-expanded="false" aria-controls="coForm">Request a quote</button>
         <form id="coForm" class="co-form" novalidate hidden>
           <div class="fld">
             <input class="inp" id="coName" type="text" placeholder="Company name" autocomplete="organization" maxlength="120" aria-required="true" aria-describedby="coName-e"/>
@@ -278,13 +163,13 @@
             </div>
             <p class="fe" id="coPhone-e"></p>
           </div>
-          <p class="hint">The license covers everyone with an email on this domain. The contact email must be on the same domain; we send the invoice there.</p>
+          <p class="hint">Custom features are turned on for everyone with an email on this domain. The contact email must be on the same domain; we send the quote there.</p>
           <div class="err" id="coErr" role="alert"></div>
           <button type="submit" class="pay-btn" id="coBtn">Send by email</button>
-          <p class="hint co-hint">Your email app opens with these details filled in. Review it and press send. If nothing opens, write to <strong>dev@pearlfox.io</strong>.</p>
+          <p class="hint co-hint">Your email app opens with these details filled in. Review it and press send. If nothing opens, write to <strong>admin@pearlfox.io</strong>.</p>
         </form>
         <p class="trust">Sign-in tokens are stored encrypted on each person's computer (version 1.1.7 and later). See the <a href="/privacy.html">Privacy</a> page.</p>
-        <div class="footer-links"><a href="/">Product</a><a href="/privacy.html">Privacy</a><a href="mailto:dev@pearlfox.io">Support</a></div>
+        <div class="footer-links"><a href="/">Product</a><a href="/privacy.html">Privacy</a><a href="mailto:admin@pearlfox.io">Support</a></div>
       </div>
     </div>
   </div>
@@ -304,7 +189,7 @@
   (function(){
     const el = document.getElementById('tw');
     if (!el) return;
-    const txt = 'One-time payment · No subscription · Mac & Windows.';
+    const txt = 'Free for everyone · No subscription · Mac & Windows.';
     if (reduced) { el.textContent = txt; return; }
     let i = 0;
     setTimeout(function next(){
@@ -343,115 +228,12 @@
 })();
 </script>
 <script>
-var EDGE_URL='https://aerpehamlfipdzfsysre.supabase.co/functions/v1/activate-license';
-// Single source of truth for every plan's marketing copy + prices. Adding, removing,
-// or repricing a plan is a one-line change here — the DOM, PRICES map, STD_PRICES
-// map, and initial selection all derive from it. Keep prices as raw numbers (INR);
-// display formatting happens at render time via toLocaleString('en-IN').
-var PLANS=[
-  {days:180,label:'6 Months',desc:'Half-year access',badge:null,        std:6100, offer:1999},
-  {days:365,label:'1 Year',  desc:'Full-year access',badge:'Popular',   std:9100, offer:2199,selected:true},
-  {days:730,label:'2 Years', desc:'Extended access', badge:'Best value',std:14100,offer:2599}
-];
-var PRICES={},STD_PRICES={};
-PLANS.forEach(function(p){PRICES[p.days]=p.offer;STD_PRICES[p.days]=p.std;});
-// _coupon holds the user-typed code (only set once the server confirms it's valid).
-// _couponPrice holds the server-returned override price in INR (null = no coupon).
-// The client no longer knows which coupon codes exist — that's the server's job.
-// _plan / _price track the currently-selected plan; initialised from PLANS[selected].
-var _initial=PLANS.filter(function(p){return p.selected;})[0]||PLANS[0];
-var _plan=_initial.days,_mid='',_price=PRICES[_plan],_coupon='',_couponPrice=null,_couponDays=null;
-// Render the plan cards (three square cards side by side) into #plansRoot from PLANS. Each card
-// starts UNREVEALED — period, then the standard price, then a 'See offer' pill.
-// Clicking the pill strikes the std price and fades in the launch offer below it for that
-// plan only (per-card, independent). Applying a valid coupon auto-reveals every
-// card so the 'X on all plans' banner never lies (audit finding #6).
-// The pill is a role=button span (NOT a <button>) with stopPropagation, so it's
-// not a nested interactive control inside role=radio and doesn't bubble a click
-// up into selectPlan (audit findings #7 + #8 stay fixed).
-function renderPlans(){var root=document.getElementById('plansRoot');if(!root)return;PLANS.forEach(function(p){var el=document.createElement('div');el.className='plan'+(p.selected?' sel':'');el.setAttribute('data-days',p.days);el.setAttribute('role','radio');el.setAttribute('aria-checked',p.selected?'true':'false');el.setAttribute('tabindex','0');el.innerHTML='<div class="plan-dur">'+p.label+'</div>'+'<div class="plan-std-price">₹'+p.std.toLocaleString('en-IN')+'</div>'+'<div class="plan-offer-col"><div class="plan-price">₹'+p.offer.toLocaleString('en-IN')+'</div><span class="reveal-offer" role="button" tabindex="0" aria-label="Show launch offer price">See offer</span></div>'+(p.badge?'<span class="plan-badge">'+p.badge+'</span>':'');el.addEventListener('click',function(){selectPlan(p.days);});el.addEventListener('keydown',function(e){planKey(e,p.days);});var rev=el.querySelector('.reveal-offer');rev.addEventListener('click',function(e){e.stopPropagation();revealPlan(p.days);});rev.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.stopPropagation();e.preventDefault();revealPlan(p.days);}});root.appendChild(el);});}
-// revealPlan does two things so the visual strike-through has an a11y-visible peer:
-//   1. adds .revealed (drives the animated CSS ::after strike + offer price fade-in)
-//   2. wraps the std price text in <s> (screen readers announce "struck through";
-//      the ::after strike is a pseudo-element and would be invisible to AT otherwise).
-// The <s> visual line-through is suppressed via `.plan-std-price s{text-decoration:none}`
-// so we don't render two overlapping strike lines.
-function revealPlan(d){var el=document.querySelector('[data-days="'+d+'"]');if(!el||el.classList.contains('revealed'))return;el.classList.add('revealed');var sp=el.querySelector('.plan-std-price');if(sp&&!sp.querySelector('s'))sp.innerHTML='<s>'+sp.innerHTML+'</s>';updatePayBtn();}
-renderPlans();
-(function(){var hp=document.getElementById('hpCard');if(!hp)return;hp.addEventListener('click',function(){selectPlan(90);});hp.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();hp.click();}});})();
-// Price the user actually pays (drives both the button label AND the amount sent
-// to activate-license). Precedence:
-//   1. Valid coupon                  → coupon override (any plan)
-//   2. Selected plan is .revealed    → offer price (they've unlocked the discount)
-//   3. Otherwise                     → standard price (they didn't reveal → no discount)
-// Server-side (activate-license → create-payment-link) already accepts all three
-// tiers per plan (STD_PRICES, OFFER_PRICES, COUPON_PRICES) — see the comment
-// above `expectedPrice` in that file. No server change needed to ship this.
-function effectivePrice(){if(_couponPrice!==null&&_plan===_couponDays)return _couponPrice;var el=document.querySelector('[data-days="'+_plan+'"]');if(el&&el.classList.contains('revealed'))return _price;return STD_PRICES[_plan];}
-function renderPlanPrices(){document.querySelectorAll('[data-days]').forEach(function(el){var d=parseInt(el.dataset.days,10),priceEl=el.querySelector('.plan-price');if(!priceEl)return;priceEl.innerHTML=(_couponPrice!==null&&d===_couponDays)?('<s style="opacity:.5;font-weight:400;font-size:13px">₹'+PRICES[d].toLocaleString('en-IN')+'</s> ₹'+_couponPrice.toLocaleString('en-IN')):('₹'+PRICES[d].toLocaleString('en-IN'));});updateHiddenPlanCard();}
-function updatePayBtn(){var btn=document.getElementById('buyBtn');if(!btn||btn.disabled)return;btn.textContent='Pay ₹'+effectivePrice().toLocaleString('en-IN')+' →';}
-function updateHiddenPlanCard(){
-  var el=document.getElementById('hpCard');if(!el)return;
-  var priceEl=document.getElementById('hpPrice');
-  var wasHidden=(el.style.display==='none'||el.style.display==='');
-  var unlocked=(_couponPrice!==null&&_couponDays===90);
-  el.style.display=unlocked?'flex':'none';
-  el.setAttribute('aria-pressed',unlocked&&_plan===90?'true':'false');
-  if(unlocked){
-    if(priceEl)priceEl.textContent='₹'+_couponPrice.toLocaleString('en-IN');
-    // "point to this container" — the card appears out of nowhere, so draw the eye to
-    // it right when it does, not on every re-render (e.g. switching back to it later
-    // shouldn't re-pulse each time — only the moment it actually appears matters).
-    if(wasHidden){el.scrollIntoView({behavior:window.__prefersReducedMotion?'auto':'smooth',block:'center'});el.classList.add('hp-just-unlocked');setTimeout(function(){el.classList.remove('hp-just-unlocked');},1150);}
-  }
-}
-function clearCoupon(){var ok=document.getElementById('couponOk'),err=document.getElementById('couponErr');_coupon='';_couponPrice=null;_couponDays=null;if(ok)ok.style.display='none';if(err)err.style.display='none';if(_plan===90){selectPlan(_initial.days);}else{renderPlanPrices();updatePayBtn();}}
-// Labels for plans that have no PLANS entry at all — a hidden, coupon-only plan (e.g.
-// 90 days / 3 Months) is deliberately not in PLANS (see CLAUDE.md's Payment Page Coupon
-// Behavior Heart section), so it needs its own display name here for the banner text.
-var HIDDEN_PLAN_LABELS={90:'3 Months'};
-function planLabelFor(d){var p=PLANS.filter(function(x){return x.days===d;})[0];return p?p.label:(HIDDEN_PLAN_LABELS[d]||(d+'-day'));}
-// Fetches validate-coupon for a given plan. The server tells us which plan a coupon is
-// for (applies_to_days) even when we asked about the wrong one, via the wrong_plan
-// branch — that's what lets us resolve the right plan without the user knowing it upfront.
-function checkCoupon(code,days){return fetch(EDGE_URL+'?action=validate-coupon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({coupon:code,license_days:days})}).then(function(r){return r.json();});}
-function applyCoupon(){var v=(document.getElementById('buyCoupon').value||'').trim().toLowerCase(),ok=document.getElementById('couponOk'),err=document.getElementById('couponErr'),btn=document.querySelector('.coupon-apply-btn');if(!v){clearCoupon();return;}if(btn){btn.disabled=true;btn.textContent='…';}checkCoupon(v,_plan).then(function(data){if(data&&data.wrong_plan&&data.applies_to_days){return checkCoupon(v,data.applies_to_days);}return data;}).then(function(data){if(btn){btn.disabled=false;btn.textContent='Apply';}if(data&&data.valid&&typeof data.price_override==='number'){_coupon=v;_couponPrice=data.price_override;_couponDays=data.applies_to_days||_plan;
-  // Whichever plan was selected, an applied coupon always snaps the page to ITS plan —
-  // the coupon is plan-specific, not the other way around. revealPlan() must run on
-  // every successful apply, not just when already on the matching plan — the launch-offer
-  // price is opacity:0 until revealed (see .plan-price / .plan.revealed .plan-price CSS),
-  // so skipping it here left the coupon price invisible on the card (found 2026-09-22).
-  revealPlan(_couponDays);
-  if(_plan!==_couponDays){selectPlan(_couponDays);}else{renderPlanPrices();updatePayBtn();}
-  if(ok){var span=ok.querySelector('span');if(span)span.innerHTML='Coupon applied — <strong>₹'+_couponPrice.toLocaleString('en-IN')+' on '+planLabelFor(_couponDays)+' plan</strong>';ok.style.display='flex';}if(err){err.textContent='Invalid coupon code.';err.style.display='none';}}else{_coupon='';_couponPrice=null;_couponDays=null;if(ok)ok.style.display='none';if(err){err.textContent='Invalid coupon code.';err.style.display='block';}renderPlanPrices();updatePayBtn();}}).catch(function(){if(btn){btn.disabled=false;btn.textContent='Apply';}_coupon='';_couponPrice=null;_couponDays=null;if(ok)ok.style.display='none';if(err){err.textContent='Network error, try again.';err.style.display='block';}renderPlanPrices();updatePayBtn();});}
-function onCouponInput(){if(!_coupon){var err=document.getElementById('couponErr');if(err&&err.style.display==='block')err.style.display='none';return;}clearCoupon();}
-(function(){var p=new URLSearchParams(window.location.search),mid=(p.get('mid')||'').trim(),email=(p.get('email')||'').trim();if(mid){_mid=mid;var ok=document.getElementById('buyMidOk'),mn=document.getElementById('buyMidManual');if(ok)ok.style.display='flex';if(mn)mn.style.display='none';}/* Prefill email from URL and seal it readonly, but expose a visible Edit button
-   + hint so the seal is never SILENT (audit finding #4). A phishy link
-   ?email=attacker@x.com no longer locks the field without the user knowing —
-   they can see the locked address and the hint the moment the page loads. There is no Edit
-   button (owner decision): the key must go to the mailbox the app is signed in with, because
-   the app's license window is locked to that same mailbox. */
-if(email){var el=document.getElementById('buyEmail');if(el){el.value=email;el.readOnly=true;var hint=document.getElementById('emailPrefillHint');if(hint)hint.style.display='block';}}})();
-function selectPlan(d){_plan=d;_price=PRICES[d];document.querySelectorAll('[data-days]').forEach(function(el){var on=parseInt(el.dataset.days,10)===d;el.classList.toggle('sel',on);if(el.getAttribute('role')==='radio')el.setAttribute('aria-checked',on?'true':'false');});renderPlanPrices();updatePayBtn();moveSelIndicator();}
-// The selection ring: one element that slides (and resizes) from card to card, so switching plans
-// glides instead of jumping. Measured with offset* so it works for the side-by-side cards and for the
-// stacked phone rows alike. The first placement skips the animation so it does not fly in from the corner.
-function moveSelIndicator(){var ind=document.getElementById('planSelInd'),wrap=document.getElementById('plansRoot'),el=document.querySelector('#plansRoot .plan.sel');if(!ind||!wrap)return;if(!el||!el.offsetWidth){ind.classList.remove('show');return;}var first=!ind.classList.contains('show');if(first)ind.classList.add('no-anim');ind.style.width=el.offsetWidth+'px';ind.style.height=el.offsetHeight+'px';ind.style.transform='translate('+el.offsetLeft+'px,'+el.offsetTop+'px)';if(first){void ind.offsetWidth;ind.classList.add('show');requestAnimationFrame(function(){ind.classList.remove('no-anim');});}}
-function planKey(e,d){if(e.key===' '||e.key==='Enter'){e.preventDefault();selectPlan(d);}}
-updatePayBtn();
-window.addEventListener('resize',moveSelIndicator);
-moveSelIndicator();
-function showErr(m){var el=document.getElementById('buyErr');el.textContent=m;el.style.display='block';}
-function startPayment(){var email=(document.getElementById('buyEmail').value||'').trim().toLowerCase(),mid=_mid||(document.getElementById('buyMachineId')?(document.getElementById('buyMachineId').value||'').trim():'');document.getElementById('buyErr').style.display='none';if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('Enter a valid email address.');return;}if(!mid){showErr('Paste your Machine ID from Eagle View.');return;}var btn=document.getElementById('buyBtn');btn.disabled=true;btn.textContent='Opening…';/* 15s timeout so a hung Supabase edge never leaves the user staring at a disabled 'Opening…' button forever */ var controller=new AbortController(),timeoutId=setTimeout(function(){controller.abort();},15000),resetBtn=function(){btn.disabled=false;btn.textContent='Pay now →';};fetch(EDGE_URL+'?action=create-payment-link',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({email:email,machine_id:mid,license_days:_plan,amount_inr:effectivePrice(),coupon:_coupon||''})}).then(function(r){clearTimeout(timeoutId);return r.json();}).then(function(data){if(data.payment_link_url){window.location.href=data.payment_link_url;}else{showErr(data.error||'Try again.');resetBtn();}}).catch(function(err){clearTimeout(timeoutId);showErr(err&&err.name==='AbortError'?'Request timed out — please try again.':'Network error.');resetBtn();});}
-</script>
-<script>
-/* Individual | Student | Company switch (one shared tab bar and one shared screenshot panel). Separate from the checkout script above, which is untouched.
-   The plan ring is placed by measuring the cards (moveSelIndicator), which reads 0 while the Individual view is hidden, so show() calls it again once the view is visible. */
+/* Individual | Company switch (one shared tab bar and one shared screenshot panel).
+   The highlight pill is placed by measuring the tab buttons, which read 0 while hidden, so show() places it again once the view is visible. */
 (function(){
   'use strict';
   var tabs=[
     {tab:document.getElementById('tabInd'),view:document.getElementById('individualView'),hash:''},
-    {tab:document.getElementById('tabSt'),view:document.getElementById('studentView'),hash:'#student'},
     {tab:document.getElementById('tabCo'),view:document.getElementById('companyView'),hash:'#corporate'}
   ];
   var bar=document.querySelector('.seg');
@@ -474,7 +256,7 @@ function startPayment(){var email=(document.getElementById('buyEmail').value||''
     // Keep the one tab bar right above the card of the view that is showing.
     var slot=tabs[i].view.querySelector('.seg-slot');
     if(bar&&slot&&bar.parentNode!==slot){slot.appendChild(bar);placePill(cur,false);}
-    // The screenshot panel is shared too, so all three tabs have the same two-column look.
+    // The screenshot panel is shared too, so both tabs have the same two-column look.
     var inner=tabs[i].view.querySelector('.inner');
     if(mock&&inner&&mock.parentNode!==inner)inner.appendChild(mock);
     tabs.forEach(function(t,j){
@@ -482,15 +264,12 @@ function startPayment(){var email=(document.getElementById('buyEmail').value||''
       t.tab.setAttribute('aria-selected',j===i?'true':'false');
       t.tab.tabIndex=(j===i)?0:-1;
     });
-    // Re-place the plan ring only now that the Individual view is visible again (hidden cards measure 0).
-    if(i===0&&typeof moveSelIndicator==='function')moveSelIndicator();
     placePill(i,true);
     cur=i;
     if(moveFocus)tabs[i].tab.focus();
     if(!keepUrl)history.replaceState(null,'',location.pathname+location.search+tabs[i].hash);
   }
   function fromHash(){
-    if(/[?&]student=paid(&|$)/.test(location.search))return 1; // returning from the Student payment
     for(var j=1;j<tabs.length;j++){if(tabs[j].hash===location.hash)return j;}
     return 0;
   }
@@ -515,22 +294,5 @@ function startPayment(){var email=(document.getElementById('buyEmail').value||''
 <script src="eagleview_countries.js?v=20261019"></script>
 <script src="eagleview_company_rules.js?v=20261022"></script>
 <script src="eagleview_company_form.js?v=20261022"></script>
-<script src="eagleview_student_rules.js?v=20261026"></script>
-<script src="eagleview_student_form.js?v=20261028"></script>
-<script>
-/* Coupon box: "Have a coupon code?" swaps itself for the input and Apply. Separate from the checkout
-   script, which is untouched: it still finds #buyCoupon and the Apply button by id. */
-(function(){
-  'use strict';
-  var btn=document.getElementById('couponToggle'),row=document.getElementById('couponRow'),inp=document.getElementById('buyCoupon');
-  if(!btn||!row||!inp)return;
-  btn.addEventListener('click',function(){
-    btn.hidden=true;
-    row.hidden=false;
-    row.classList.add('coupon-in');
-    inp.focus({preventScroll:true});
-  });
-})();
-</script>
 </body>
 </html>

@@ -1,13 +1,12 @@
-/* Rules for the Company License invoice form on eagleview_payment.html.
+/* Rules for the custom-work quote form on eagleview_payment.html.
    Pure functions, no DOM, so they can be tested in Node. Three kinds:
      filter.*  what a field lets you TYPE (runs on every keystroke and paste, so letters never reach the phone box);
      norm*     tidy a finished value (strip "https://" and "www." from a domain, drop spaces from a GSTIN);
-     check*    '' when the value is fine, otherwise the message shown under the field.
-   The Student form (eagleview_student_rules.js) reuses the typing filters and the email check from here. */
+     check*    '' when the value is fine, otherwise the message shown under the field. */
 (function (root) {
   'use strict';
 
-  var OWNER = 'dev@pearlfox.io';
+  var OWNER = 'admin@pearlfox.io';
   var FREE_DOMAINS = ['gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','msn.com','yahoo.com','yahoo.co.in','yahoo.co.uk','ymail.com','rocketmail.com','icloud.com','me.com','mac.com','aol.com','proton.me','protonmail.com','zoho.com','gmx.com','mail.com','yandex.com','rediffmail.com'];
   var GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
   var LABEL = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -136,13 +135,14 @@
   function buildMailto(v) {
     var lines = [
       'Hello PearlFox team,', '',
-      'We would like to purchase the Eagle View Company License (annual, 1 year) and request an invoice for Rs 28,999 (GST included).', '',
+      'We would like custom features for Eagle View at our company and request a quote (a one-time build fee and a yearly maintenance fee).', '',
+      'What we need (please describe): ', '',
       'Company details',
       'Company name: ' + v.company, 'Email domain to license: @' + v.domain, 'Contact email: ' + v.email, 'Country: ' + v.country,
       (v.india ? 'GSTIN: ' : 'Tax or VAT ID: ') + (v.gstin || '-'), 'Billing address: ' + v.address, 'Phone: ' + v.phone, '',
-      'Please send the invoice to the contact email above. We will pay it online and look forward to your confirmation once the license is set up.', '',
+      'Please send the quote to the contact email above. We will review it and come back to you.', '',
       'Thank you,', v.company];
-    return 'mailto:' + OWNER + '?subject=' + encodeURIComponent('Invoice request: Eagle View Company License (' + v.company + ')') +
+    return 'mailto:' + OWNER + '?subject=' + encodeURIComponent('Quote request: Eagle View custom features (' + v.company + ')') +
       '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
