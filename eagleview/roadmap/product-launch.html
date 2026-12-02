@@ -891,7 +891,7 @@
     }).join('');
     return '<ul class="sub-list">' + rows + '</ul>';
   }
-  // Legal documents Eagle View needs, and where each one stands (updated 2026-11-22).
+  // Legal documents Eagle View needs, and where each one stands (updated 2026-12-01).
   // To update: change the step word to one of LEGAL_STEPS; the popup rebuilds from this array.
   // Each group is [heading, [name, step, purpose, who needs it, what goes wrong without it, who must review it]...]. The last item shows in brackets only while the step is Review. The number in front of a name is its place in the list.
   var LEGAL_STEPS = ['Missing', 'Drafting', 'Review', 'Done'];
@@ -899,8 +899,8 @@
     ['Needed: public', [
       ['Privacy Policy', 'Review', 'What data we keep, why, and how to delete it', 'Every user; Google, Microsoft, Atlassian and Slack reviewers', 'Sign-in apps get rejected; fines under GDPR and India\u2019s DPDP Act', 'Owner and Lawyer'],
       ['Terms of Service', 'Review', 'Rules of use, liability limit, ending use', 'Every user; our lawyer', 'No limit on our liability; weak position in a dispute', 'Owner and Lawyer'],
-      ['Installer license (EULA)', 'Review', 'The license shown when installing', 'Windows users; Microsoft Store review', 'Installer keeps showing old trial and payment wording until the new version ships', 'Owner and Lawyer'],
-      ['Security contact page', 'Review', 'Where to report a security problem', 'Security researchers; company security teams', 'Bugs get reported in public; fails buyer checks', 'Owner and Lawyer'],
+      ['Installer license (EULA)', 'Review', 'The license shown when installing (Terms 1.5, shipped in version 1.1.9)', 'Windows users; Microsoft Store review', 'Installer shows terms that do not match the website', 'Owner and Lawyer'],
+      ['Security contact page', 'Review', 'Where to report a security problem (the line is live on the Privacy page and in security.txt)', 'Security researchers; company security teams', 'Bugs get reported in public; fails buyer checks', 'Owner and Lawyer'],
       ['Third-party notices', 'Done', 'Licenses of the open-source parts we ship', 'Open-source authors (a legal duty); company buyers', 'Breaking open-source license terms', '']
     ]],
     ['Needed: company buyers', [
@@ -909,7 +909,7 @@
       ['Security summary', 'Review', 'How we protect data (ServiceNow only so far)', 'Company IT and security teams', 'Long questionnaires and slow sales', 'Owner'],
       ['Admin guide', 'Review', 'How IT approves and removes the app', 'Company IT admins', 'IT blocks the install', 'Owner'],
       ['Data request process', 'Review', 'How a person asks to see or delete data', 'Users; data regulators', 'Missed 30-day deadline; fines', 'Owner and Lawyer'],
-      ['Custom-work terms', 'Review', 'Contract for paid custom features', 'Customers who order custom work; us', 'Fights over scope, price and who owns the code', 'Lawyer and Owner'],
+      ['Custom-work terms', 'Review', 'Contract for paid custom features (paid by bank transfer only)', 'Customers who order custom work; us', 'Fights over scope, price and who owns the code', 'Lawyer and Owner'],
       ['Support and SLA terms', 'Review', 'Support hours and response times', 'Company buyers', 'Customers expect more than we can give', 'Owner and Lawyer']
     ]],
     ['Needed: our own records', [
@@ -919,7 +919,7 @@
     ]],
     ['Only if it applies', [
       ['Cookie policy', 'Done', 'Not needed: public pages set no cookies and have no tracking (checked 2026-11-22)', 'Website visitors in the EU', 'Only if we add tracking later: fines without consent', ''],
-      ['Trademark notice', 'Review', '\u201cNot affiliated with\u201d wording', 'Brand owners (Microsoft, ServiceNow and others)', 'Trademark complaint; listing taken down', 'Owner and Lawyer'],
+      ['Trademark and brand notice', 'Review', '\u201cNot affiliated with\u201d wording, plus the logo and name rules of the brand owners (being checked)', 'Brand owners (Microsoft, ServiceNow and others)', 'Trademark complaint; listing taken down', 'Owner and Lawyer'],
       ['Refund policy', 'Done', 'Not needed: nothing is sold and nobody ever paid', 'Nobody today (no past buyers)', 'Only if we sell custom work: that contract covers refunds', '']
     ]]
   ];
