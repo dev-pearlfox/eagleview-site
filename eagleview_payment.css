@@ -140,7 +140,8 @@ h1 .grad,.grad-text{display:block;background:linear-gradient(135deg,var(--or) 0%
 
 /* ── mockup (exact copy of the homepage HUD) ── */
 .mock{width:215px;transform-origin:top left;}
-.asb{width:215px;background:linear-gradient(160deg,#0C1A38 0%,#050D20 100%);border-radius:20px;overflow:hidden;border:1px solid #FC8215;box-shadow:0 24px 80px rgba(0,0,0,.5),0 0 60px rgba(252,130,21,.08);position:relative;animation:float1 7s ease-in-out infinite;}
+/* 2026-12-06: the frame no longer has its own navy background, orange border or box shadow. The screenshot is a see-through picture with a transparent strip on the left for the orange toggle tab, and the navy background showed there as a dark-blue band. The picture already has its own rounded corners. */
+.asb{width:215px;border-radius:20px;overflow:hidden;position:relative;animation:float1 7s ease-in-out infinite;}
 .ah{padding:11px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#0D1F3A,#152A50,#0D1F3A);border-bottom:1px solid rgba(0,229,255,.1);position:relative;overflow:hidden;}
 .ahi{width:32px;height:32px;background:linear-gradient(135deg,#001628,#003B6F);border:1px solid rgba(0,229,255,.3);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,229,255,.2);}
 .ar{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid rgba(0,229,255,.04);transition:background .15s;}
