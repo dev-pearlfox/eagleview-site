@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security &amp; Privacy — Eagle View by PearlFox</title>
+<meta name="description" content="How Eagle View handles your data — what it reads, what it never touches, and where things are stored.">
+<link rel="canonical" href="https://eagleview.pearlfox.io/security.html">
+
+<!-- Favicons + PWA -->
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eagle View">
+<meta property="og:title" content="Security &amp; Privacy — Eagle View by PearlFox">
+<meta property="og:description" content="How Eagle View handles your data — what it reads, what it never touches, and where things are stored.">
+<meta property="og:url" content="https://eagleview.pearlfox.io/security.html">
+<meta property="og:image" content="https://eagleview.pearlfox.io/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Security &amp; Privacy — Eagle View by PearlFox">
+<meta name="twitter:description" content="How Eagle View handles your data — what it reads, what it never touches, and where things are stored.">
+<meta name="twitter:image" content="https://eagleview.pearlfox.io/social-card.png">
+
+<link rel="stylesheet" href="eagleview-docs.css?v=20261207a">
+<script src="pf-counter.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Eagle View home">
+      <div class="brand-name">Eagle View</div>
+      <div class="brand-sub">by PearlFox</div>
+    </a>
+    <nav class="header-links" aria-label="Eagle View documents">
+      <a href="faq.html">FAQ</a>
+      <a href="security.html" aria-current="page">Security &amp; Privacy</a>
+      <a href="it-admin.html">For IT admins</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://pearlfox.io/">PearlFox &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Security &amp; Privacy</h1>
+  <p class="lead">What Eagle View actually reads from your mailbox, and what it never touches — stated plainly, not buried in a policy document.</p>
+</div>
+
+<main id="main" class="docs">
+<section class="sec-block">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-card">
+        <span class="tag yes">What Eagle View reads</span>
+        <ul>
+          <li>Subject line, sender, and date/time of each message</li>
+          <li>Read / flagged / starred status</li>
+          <li>The text of a single message when you open it to read it inside Eagle View. For the Incidents and Learn4U rows, also the newest mail of each incident or training number from the sender you save in Settings. It is kept in memory while the app is open, and never saved to disk</li>
+          <li>Calendar meeting details needed to show your day and join a call (including extracting a Teams join link when present)</li>
+        </ul>
+      </div>
+      <div class="sec-card">
+        <span class="tag no">What Eagle View never touches</span>
+        <ul>
+          <li>The body of any other email you do not open, apart from the Incidents and Learn4U mails above. Mail bodies are kept in memory only and never stored on disk</li>
+          <li>Attachments</li>
+          <li>Anything beyond what is listed above, by design — not a setting you have to turn off</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>Where your account access lives</h2>
+    <p>Eagle View connects directly to Microsoft Graph or Google's Gmail API using your own sign-in — your mail provider handles authentication, and Eagle View never sees or stores your password. Everything it does read is fetched live and used only to show it back to you in the app; it isn't collected into a separate database of your mail activity.</p>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>Email confirmation data</h2>
+    <p>The first time you use Eagle View, it asks you to confirm your email address with an eight-digit code that we email you. Our server (Supabase, Tokyo, Japan) then holds your confirmed email address, its domain, whether the domain belongs to an organisation with a company agreement (&ldquo;company&rdquo; or &ldquo;personal&rdquo;), and the date you confirmed it. The code is kept only as a scrambled value, and only while it is valid. Our records hold no device identifier, no IP address and no mail content. Eagle View is free, so there are no payment or license records for using it.</p>
+  </div>
+</section>
+
+<section class="about" style="border-top:1px solid rgba(255,255,255,0.08)">
+  <div class="wrap">
+    <h2>Full Privacy Policy</h2>
+    <p>For the complete legal privacy policy, including your rights under GDPR/DPDP and how to request data deletion, see Eagle View's full policy.</p>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn-secondary" href="privacy.html">Read the Privacy Policy</a>
+      <a class="btn-secondary" href="it-admin.html">For IT admins</a>
+      <a class="btn-secondary" href="https://pearlfox.io/trust.html">Trust Center</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="doc-footer">
+  <p>&copy; 2026 PearlFox. All rights reserved. &nbsp;&middot;&nbsp; <a href="mailto:admin@pearlfox.io">Contact</a> &nbsp;&middot;&nbsp; <a href="https://pearlfox.io/trust.html">PearlFox Trust Center</a></p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Eagle View is a product of PearlFox.</p>
+</footer>
+</body>
+</html>

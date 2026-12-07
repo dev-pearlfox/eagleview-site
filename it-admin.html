@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For IT admins — Eagle View by PearlFox</title>
+<meta name="description" content="What Eagle View asks for in Microsoft 365, why, how an admin approves or blocks it, and where its data goes.">
+<link rel="canonical" href="https://eagleview.pearlfox.io/it-admin.html">
+
+<!-- Favicons + PWA -->
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eagle View">
+<meta property="og:title" content="For IT admins — Eagle View by PearlFox">
+<meta property="og:description" content="What Eagle View asks for in Microsoft 365, why, how an admin approves or blocks it, and where its data goes.">
+<meta property="og:url" content="https://eagleview.pearlfox.io/it-admin.html">
+<meta property="og:image" content="https://eagleview.pearlfox.io/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="For IT admins — Eagle View by PearlFox">
+<meta name="twitter:description" content="What Eagle View asks for in Microsoft 365, why, how an admin approves or blocks it, and where its data goes.">
+<meta name="twitter:image" content="https://eagleview.pearlfox.io/social-card.png">
+
+<link rel="stylesheet" href="eagleview-docs.css?v=20261207a">
+<script src="pf-counter.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Eagle View home">
+      <div class="brand-name">Eagle View</div>
+      <div class="brand-sub">by PearlFox</div>
+    </a>
+    <nav class="header-links" aria-label="Eagle View documents">
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="it-admin.html" aria-current="page">For IT admins</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://pearlfox.io/">PearlFox &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>For IT admins</h1>
+  <p class="lead">What Eagle View asks for in Microsoft 365 and why, how you approve or block it, and where its data goes. Written so your security team can check every line.</p>
+</div>
+
+<main id="main" class="docs">
+<section class="sec-block">
+  <div class="wrap">
+    <div class="note-card">
+      <p><strong>The short version.</strong> Eagle View is a small Windows sidebar that shows an employee's own Outlook mail, calendar and Teams chats. It signs in as that user only (delegated permissions, no app-wide access), it never sends email, and mail, calendar and chat data travel only between the user's computer and Microsoft. PearlFox's server never sees them.</p>
+      <p class="stamp">Checked against the Eagle View 1.1.9 source and the Microsoft Entra app registration on 5 December 2026. The host lists in section 4 were corrected and re-checked against the source on 6 December 2026. This page covers Microsoft 365 (Outlook, Teams, Azure DevOps). Other sign-ins are optional rows the user adds, and are not covered here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>1. What Eagle View asks Microsoft for</h2>
+    <p>All permissions are <strong>delegated</strong>: Eagle View acts as the signed-in user and can reach only what that user can reach. We list ten Microsoft Graph permissions and one Azure DevOps permission, and nothing else is registered.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Permissions Eagle View asks Microsoft for">
+      <table class="tbl">
+        <thead><tr><th>Permission</th><th>Why Eagle View needs it</th><th>Admin approval</th></tr></thead>
+        <tbody>
+          <tr><td>User.Read, openid, profile, email, offline_access</td><td>Sign in, show who is signed in, and stay signed in without asking again.</td><td><span class="yes">Not required</span></td></tr>
+          <tr><td>Mail.ReadWrite</td><td>Show unread and flagged mail, and let the user mark a message read or unread and flag it. Write access is needed only for those buttons. Eagle View has no code that sends email.</td><td><span class="yes">Not required</span></td></tr>
+          <tr><td>Calendars.Read</td><td>Show the user's meetings and the join link. Read only.</td><td><span class="yes">Not required</span></td></tr>
+          <tr><td>Chat.Read</td><td>Show Teams chats. Asked for separately, only when the Teams row is used.</td><td><span class="yes">Not required</span></td></tr>
+          <tr><td>Chat.ReadWrite</td><td>Reply in, and mark as read, Teams chats. Asked for only when the user uses that feature.</td><td><span class="yes">Not required</span></td></tr>
+          <tr><td>ProfilePhoto.Read.All</td><td>Show profile photos of the people in Teams chats. Optional, asked for only when used.</td><td><span class="warn">Required</span> (if you decline, only the photos are missing)</td></tr>
+          <tr><td>Azure DevOps: user_impersonation</td><td>Only for the optional Azure DevOps row, which signs in through the Microsoft login. This is a broad permission (it gives full Azure DevOps access as that user), so block it if you do not want the row.</td><td><span class="yes">Not required</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">"Not required" means the app does not need an admin to approve it. Your own tenant settings can still restrict user consent (see section 3), and then an admin decision is needed for every permission.</p>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>2. How to recognise the app in Entra</h2>
+    <ul>
+      <li><strong>Name:</strong> Eagle View. <strong>Publisher:</strong> PearlFox, with Microsoft's blue verified-publisher badge.</li>
+      <li><strong>Application (client) ID:</strong> <code>a61a662e-1c05-4d91-bad6-809bd5f676b5</code> (it is public and also sits in the app).</li>
+      <li><strong>Supported accounts:</strong> work or school accounts from any Entra tenant, and personal Microsoft accounts.</li>
+      <li><strong>Sign-in:</strong> opens in the user's default browser on Microsoft's own page. Your single sign-on and multi-factor rules apply as for any web sign-in. Eagle View never sees the password.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>3. How to approve it, or block it</h2>
+    <p>What a user sees depends on your tenant's consent settings. These are Microsoft's own current guides:</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" target="_blank" rel="noopener noreferrer">Configure how users consent to apps</a>. Microsoft lets a tenant allow user consent only for verified publishers and only for permissions you class as low impact.</li>
+      <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow" target="_blank" rel="noopener noreferrer">Admin consent workflow</a>. If users may not consent, they can send you a request for approval from the sign-in screen.</li>
+      <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview" target="_blank" rel="noopener noreferrer">User and admin consent overview</a>, including how to grant consent for the whole organisation.</li>
+      <li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview" target="_blank" rel="noopener noreferrer">What the verified-publisher badge means</a>.</li>
+    </ul>
+    <p><strong>To approve for everyone:</strong> in Entra, open the app from its client ID and grant consent for the organisation. We suggest approving the permissions in the table above and deciding on ProfilePhoto.Read.All and Azure DevOps separately, since both are optional.</p>
+    <p><strong>To block it:</strong> do not approve it, or remove its consent under Enterprise applications. A user can also remove access at any time from their own "My apps" page.</p>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>4. Where data goes</h2>
+    <ul>
+      <li><strong>Mail, calendar and chat data</strong> go only between the user's computer and Microsoft. No PearlFox server is in that path.</li>
+      <li><strong>Mail lists</strong> use sender, subject, time and read/flag state. The text of a message is fetched only when the user opens it in Eagle View, kept in memory, and never saved to disk. Attachments are not read.</li>
+      <li><strong>Sign-in tokens</strong> are kept in the Windows Credential Manager.</li>
+      <li><strong>Email confirmation:</strong> on first run the app asks the user to confirm their email address with an eight-digit code. Our server (Supabase, Tokyo, Japan) then holds the confirmed address, its domain, whether it looks like a company or personal address, the date, and the code in hashed form. The code email is sent through Resend. This is the only user data PearlFox holds.</li>
+      <li><strong>Update check:</strong> the app fetches <code>eagleview.pearlfox.io/version.json</code> and sends nothing in the request.</li>
+      <li><strong>Logs</strong> stay on the computer. They hold counts and status words, not addresses, subjects or message text.</li>
+    </ul>
+    <p>If you filter outbound traffic, the app needs these hosts for Microsoft 365:</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Hosts Eagle View connects to">
+      <table class="tbl">
+        <thead><tr><th>Host</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>login.microsoftonline.com</td><td>Sign-in (in the user's browser) and tokens</td></tr>
+          <tr><td>graph.microsoft.com</td><td>Mail, calendar and Teams chats</td></tr>
+          <tr><td>aerpehamlfipdzfsysre.supabase.co</td><td>Email confirmation code (PearlFox)</td></tr>
+          <tr><td>eagleview.pearlfox.io</td><td>Update check</td></tr>
+          <tr><td>dev.azure.com</td><td>Only if the Azure DevOps row is used</td></tr>
+          <tr><td>app.vssps.visualstudio.com</td><td>Only if the Azure DevOps row is used (finds the user's Azure DevOps organisations)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:18px">Eagle View also has a few small convenience features. They are not needed for mail, calendar or Teams, and they never carry mail, calendar or chat data. Like any web request, they show the computer's IP address to the site that answers:</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Optional hosts for convenience features">
+      <table class="tbl">
+        <thead><tr><th>Host</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>api.frankfurter.app</td><td>Exchange rates for the Currency row. The request includes the currency code the user chose.</td></tr>
+          <tr><td>ibjarates.com</td><td>Gold and silver prices in INR</td></tr>
+          <tr><td>cdn.jsdelivr.net</td><td>Gold and silver prices in other currencies</td></tr>
+          <tr><td>The sites a user adds as Quick Links</td><td>The small icon of each link (the link's own site, over https). No third-party icon service is used.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>5. The installer</h2>
+    <ul>
+      <li>Windows 10 and 11. The setup file is code-signed with PearlFox's own certificate (issued by SSL.com). To check it: right-click the file, choose Properties, then Digital Signatures, and look for the signer <strong>PEARLFOX</strong>.</li>
+      <li>A new publisher can still see a Windows SmartScreen prompt until Microsoft's reputation system has seen enough installs. Checking the signature above is the reliable test.</li>
+      <li>If you need a managed install (MSI) for many PCs, email us. A package exists, and we are testing silent install and uninstall before we publish it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2>6. What we have not done yet</h2>
+    <p>We would rather you read this here than find it in review.</p>
+    <ul>
+      <li>No independent security review or penetration test yet. It is planned.</li>
+      <li>No SOC 2 or ISO 27001 certification, and we do not claim any.</li>
+      <li>Our Privacy Policy and Terms have not been reviewed by a lawyer yet. A legal review is planned.</li>
+      <li>Not yet tested inside a real company network with a proxy or TLS inspection. The app uses the operating system's proxy and certificate settings, so it should work, but we have not verified it. A short pilot with your team is the right way to check.</li>
+      <li>Teams profile photos stay blank until an admin approves ProfilePhoto.Read.All. The rest of the Teams row does not depend on it, and a test for exactly this case is still on our list.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" style="border-top:1px solid rgba(255,255,255,0.08)">
+  <div class="wrap">
+    <h2>Questions from your security team</h2>
+    <p>Send them to us. Our CTO answers security questions, and we read every email ourselves. We also build custom features for companies, see <a href="https://pearlfox.io/services.html">Services</a>.</p>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn-primary" href="mailto:admin@pearlfox.io?subject=Eagle%20View%20security%20question">Email admin@pearlfox.io</a>
+      <a class="btn-secondary" href="security.html">Security &amp; Privacy</a>
+      <a class="btn-secondary" href="https://pearlfox.io/trust.html">Trust Center</a>
+      <a class="btn-secondary" href="https://pearlfox.io/trust-pack.html" data-goatcounter-click="trust-pack-from-it-admin" data-goatcounter-title="Trust Pack opened">Trust Pack</a>
+      <a class="btn-secondary" href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="doc-footer">
+  <p>&copy; 2026 PearlFox. All rights reserved. &nbsp;&middot;&nbsp; <a href="mailto:admin@pearlfox.io">Contact</a> &nbsp;&middot;&nbsp; <a href="https://pearlfox.io/trust.html">PearlFox Trust Center</a></p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Eagle View is a product of PearlFox.</p>
+</footer>
+</body>
+</html>
