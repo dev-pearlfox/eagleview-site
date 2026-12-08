@@ -9,14 +9,23 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:       #070F0F;
-  --card:     #0C1E1C;
-  --border:   #163230;
-  --teal:     #009B8D;
-  --teal2:    #00D4C8;
-  --text:     #C8ECEA;
-  --muted:    #3A7A75;
+  --bg:       #0F0B05;
+  --bg-rgb:   15,11,5;
+  --card:     #1C1508;
+  --border:   #3A2C12;
+  --text:     #F1E7D0;
+  --muted:    #9A8450;
+  --desc:     #CDB98A;   /* description text under each checklist title */
+  --accent:   #A86F0A;
+  --accent2:  #F2B53C;
+  --accent3:  #FFE08A;
+  --accent-rgb:  168,111,10;
+  --accent2-rgb: 242,181,60;
+  --hero1:    #140E04;
+  --hero2:    #2A1E08;
+  --bar-bg:   #1A1407;
   --white:    #FFFFFF;
+  --tick:     #3DFF8B;   /* bright green for ticked items */
 }
 
 body {
@@ -30,7 +39,7 @@ body {
 
 /* ── HERO ──────────────────────────────────────────────── */
 .hero {
-  background: linear-gradient(135deg, #061414 0%, #0D2A28 50%, #061414 100%);
+  background: linear-gradient(135deg, var(--hero1) 0%, var(--hero2) 50%, var(--hero1) 100%);
   border-bottom: 1px solid var(--border);
   padding: 56px 24px 48px;
   text-align: center;
@@ -40,14 +49,14 @@ body {
 .hero::before {
   content:'';
   position:absolute; inset:0;
-  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(0,155,141,0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(var(--accent-rgb),0.18) 0%, transparent 70%);
   pointer-events:none;
 }
 .hero-eagle {
   font-size: 56px;
   display: block;
   margin-bottom: 16px;
-  filter: drop-shadow(0 0 24px rgba(0,212,200,0.5));
+  filter: drop-shadow(0 0 24px rgba(var(--accent2-rgb),0.5));
   animation: float 4s ease-in-out infinite;
 }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
@@ -55,7 +64,7 @@ body {
 .hero h1 {
   font-size: 36px;
   font-weight: 800;
-  background: linear-gradient(90deg, #00D4C8, #FFFFFF, #009B8D);
+  background: linear-gradient(90deg, var(--accent2), #FFFFFF, var(--accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -76,9 +85,9 @@ body {
   flex-wrap: wrap;
 }
 .hero-badge {
-  background: rgba(0,155,141,0.12);
-  border: 1px solid rgba(0,155,141,0.35);
-  color: var(--teal2);
+  background: rgba(var(--accent-rgb),0.12);
+  border: 1px solid rgba(var(--accent-rgb),0.35);
+  color: var(--accent2);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 12px;
@@ -91,7 +100,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7,15,15,0.95);
+  background: rgba(var(--bg-rgb),0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 10px 24px;
@@ -99,17 +108,23 @@ body {
   align-items: center;
   gap: 16px;
 }
-.sp-label { font-size: 12px; color: var(--teal2); font-weight: 700; white-space: nowrap; }
-.sp-bar-bg { flex: 1; background: #0A1A1A; border-radius: 8px; height: 8px; overflow: hidden; }
+.sp-back {
+  font-size: 13px; font-weight: 700; color: var(--accent2); text-decoration: none; white-space: nowrap;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card);
+  transition: all 0.2s;
+}
+.sp-back:hover, .sp-back:focus-visible { border-color: var(--accent); color: #fff; }
+.sp-label { font-size: 12px; color: var(--accent2); font-weight: 700; white-space: nowrap; }
+.sp-bar-bg { flex: 1; background: var(--bar-bg); border-radius: 8px; height: 8px; overflow: hidden; }
 .sp-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #009B8D, #00D4C8, #7FFFFA);
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
   border-radius: 8px;
   width: 0%;
   transition: width 0.5s ease;
-  box-shadow: 0 0 8px rgba(0,212,200,0.4);
+  box-shadow: 0 0 8px rgba(var(--accent2-rgb),0.4);
 }
-.sp-count { font-size: 13px; font-weight: 700; color: var(--teal2); min-width: 60px; text-align: right; }
+.sp-count { font-size: 13px; font-weight: 700; color: var(--accent2); min-width: 60px; text-align: right; }
 .sp-actions { display: flex; gap: 8px; }
 .sp-btn {
   padding: 5px 14px;
@@ -123,9 +138,9 @@ body {
   transition: all 0.2s;
   white-space: nowrap;
 }
-.sp-btn:hover { border-color: var(--teal); color: var(--teal2); }
-.sp-btn.export { background: var(--teal); border-color: var(--teal); color: #fff; }
-.sp-btn.export:hover { background: var(--teal2); }
+.sp-btn:hover { border-color: var(--accent); color: var(--accent2); }
+.sp-btn.export { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sp-btn.export:hover { background: var(--accent2); }
 
 /* ── PHASE OVERVIEW STRIP ──────────────────────────────── */
 .phase-strip {
@@ -170,7 +185,7 @@ body {
   transition: all 0.2s;
   flex-shrink: 0;
 }
-.ps-item.done .ps-dot { border-color: var(--teal); box-shadow: 0 0 12px rgba(0,212,200,0.3); }
+.ps-item.done .ps-dot { border-color: var(--accent); box-shadow: 0 0 12px rgba(var(--accent2-rgb),0.3); }
 .ps-num { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
 .ps-name { font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
 
@@ -185,8 +200,8 @@ body {
   overflow: hidden;
   transition: border-color 0.3s;
 }
-.phase-card:hover { border-color: rgba(0,155,141,0.3); }
-.phase-card.complete { border-color: rgba(0,155,141,0.5); }
+.phase-card:hover { border-color: rgba(var(--accent-rgb),0.3); }
+.phase-card.complete { border-color: rgba(var(--accent-rgb),0.5); }
 
 .phase-header {
   display: flex;
@@ -203,7 +218,7 @@ body {
   position: absolute;
   inset: 0;
   opacity: 0.08;
-  background: var(--ph-color, var(--teal));
+  background: var(--ph-color, var(--accent));
 }
 .phase-header:hover::before { opacity: 0.13; }
 
@@ -244,7 +259,7 @@ body {
   color: var(--muted);
   white-space: nowrap;
 }
-.ph-badge.done { background: rgba(0,155,141,0.15); border-color: var(--teal); color: var(--teal2); }
+.ph-badge.done { background: rgba(var(--accent-rgb),0.15); border-color: var(--accent); color: var(--accent2); }
 .ph-chevron { font-size: 12px; color: var(--muted); transition: transform 0.25s; }
 .ph-chevron.open { transform: rotate(180deg); }
 
@@ -252,28 +267,29 @@ body {
 .phase-body.open { display: block; }
 
 /* ── SUB SECTION LABEL ─────────────────────────────────── */
-.sub { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); padding: 16px 0 6px; }
+.sub { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding: 16px 0 6px; }
 
 /* ── CHECK ITEM ─────────────────────────────────────────── */
 .ci {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 9px 10px;
+  gap: 14px;
+  padding: 16px 16px;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
-.ci:hover { background: rgba(0,155,141,0.06); }
-.ci.checked { opacity: 0.5; }
-.ci input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; accent-color: var(--teal); cursor: pointer; margin-top: 2px; }
+.ci:hover { background: rgba(var(--accent-rgb),0.06); }
+/* Ticked = bright green text. No strikethrough, no fading: the text must stay easy to read. */
+.ci.checked { background: rgba(61,255,139,0.06); }
+.ci input[type="checkbox"] { width: 26px; height: 26px; min-width: 26px; accent-color: #22C55E; cursor: pointer; margin-top: 1px; }
 .ci-text { flex: 1; }
-.ci-label { font-weight: 600; color: var(--white); font-size: 13px; line-height: 1.4; }
-.ci.checked .ci-label { text-decoration: line-through; color: var(--muted); }
-.ci-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.ci-label { font-weight: 600; color: var(--white); font-size: 19px; line-height: 1.45; }
+.ci-desc { font-size: 16px; color: var(--desc); margin-top: 4px; line-height: 1.55; }
+.ci.checked .ci-label, .ci.checked .ci-desc { color: var(--tick); }
 .ci-tag {
-  font-size: 10px;
+  font-size: 13px;
   padding: 2px 8px;
   border-radius: 4px;
   font-weight: 700;
@@ -308,7 +324,7 @@ body {
   font-family: inherit;
   transition: border-color 0.2s;
 }
-.notes-area:focus { outline: none; border-color: var(--teal); }
+.notes-area:focus { outline: none; border-color: var(--accent); }
 
 /* ── FOOTER ─────────────────────────────────────────────── */
 .footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 40px; }
@@ -318,6 +334,19 @@ body {
   .ph-title { font-size: 15px; }
   .phase-strip { padding: 20px 12px 0; }
   .ps-item { min-width: 70px; }
+  /* Narrow screens, bar: two rows. Row 1 = back link + count, row 2 = progress bar + buttons. */
+  .sticky-progress { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .sp-back { order: 1; flex: 1 1 calc(100% - 90px); text-align: center; }
+  .sp-count { order: 2; }
+  .sp-bar-bg { order: 3; flex: 1 1 80px; }
+  .sp-actions { order: 4; }
+  .sp-label { display: none; }
+  /* Narrow screens, checklist: give the text the width. The tag drops under the text. */
+  .main { padding: 20px 10px; }
+  .phase-body { padding: 0 8px 16px; }
+  .ci { padding: 14px 8px; gap: 10px; flex-wrap: wrap; }
+  .ci-text { flex: 1 1 calc(100% - 40px); min-width: 0; }
+  .ci-tag { margin-left: 36px; }
 }
 @media print {
   .sticky-progress, .sp-actions { display: none; }
@@ -345,6 +374,7 @@ body {
 
 <!-- ─── STICKY PROGRESS ──────────────────────────────────────── -->
 <div class="sticky-progress">
+  <a class="sp-back" href="index.html">← Back to dashboard</a>
   <div class="sp-label">👔 CEO Plan</div>
   <div class="sp-bar-bg"><div class="sp-bar-fill" id="progressFill"></div></div>
   <div class="sp-count" id="progressCount">0 / 0</div>
@@ -387,14 +417,14 @@ body {
   </div>
   <div class="phase-body open" id="body-p1">
     <div class="sub">The Core Problem</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Context switching costs employees 23 minutes of focus time per interruption</div><div class="ci-desc">Microsoft research: every time an employee switches from deep work to check email, they lose 23 minutes regaining focus</div></div><span class="ci-tag tag-data">DATA</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">The average office employee checks email 74 times per day</div><div class="ci-desc">Each check requires switching apps, reading inbox, returning to work — Eagle View eliminates 90% of these switches</div></div><span class="ci-tag tag-data">DATA</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Missed meetings cost an average of 30 minutes of rescheduling per occurrence</div><div class="ci-desc">Eagle View shows a live countdown to the next meeting — employees never miss the "it starts in 5 minutes" moment</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Context switching costs employees 23 minutes of focus time per interruption</div><div class="ci-desc">Microsoft research: every time an employee switches from deep work to check email, they lose 23 minutes regaining focus</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">The average office employee checks email 74 times per day</div><div class="ci-desc">Each check requires switching apps, reading inbox, returning to work — Eagle View eliminates 90% of these switches</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Missed meetings cost an average of 30 minutes of rescheduling per occurrence</div><div class="ci-desc">Eagle View shows a live countdown to the next meeting — employees never miss the "it starts in 5 minutes" moment</div></div><span class="ci-tag tag-data">DATA</span></div>
     <div class="sub">What Eagle View Does</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Eagle View shows live Outlook / Gmail data in a sidebar without opening any app</div><div class="ci-desc">Mail count, flagged emails, today's meetings, Jira tickets, incidents — all visible with one glance at the screen edge</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">The widget slides in from the screen edge with ⌘+E and hides when not needed</div><div class="ci-desc">Non-disruptive by design — it is invisible until you need it; no full app switch, no new window</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Watch the 2-minute demo as a CEO — note how many times you would have switched apps</div><div class="ci-desc">Every moment in the demo where data appears without switching is time returned to your employees</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate your current cost: [employees] × [avg salary/hr] × [30 min/day wasted] × [working days/year]</div><div class="ci-desc">Example: 100 employees × £30/hr × 0.5h × 250 days = £375,000 per year in lost productivity — Eagle View targets recovering 40–60% of this</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Eagle View shows live Outlook / Gmail data in a sidebar without opening any app</div><div class="ci-desc">Mail count, flagged emails, today's meetings, Jira tickets, incidents — all visible with one glance at the screen edge</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">The widget slides in from the screen edge with ⌘+E and hides when not needed</div><div class="ci-desc">Non-disruptive by design — it is invisible until you need it; no full app switch, no new window</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Watch the 2-minute demo as a CEO — note how many times you would have switched apps</div><div class="ci-desc">Every moment in the demo where data appears without switching is time returned to your employees</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate your current cost: [employees] × [avg salary/hr] × [30 min/day wasted] × [working days/year]</div><div class="ci-desc">Example: 100 employees × £30/hr × 0.5h × 250 days = £375,000 per year in lost productivity — Eagle View targets recovering 40–60% of this</div></div><span class="ci-tag tag-roi">ROI</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 1..."></textarea></div>
   </div>
 </div>
@@ -416,15 +446,15 @@ body {
   </div>
   <div class="phase-body" id="body-p2">
     <div class="sub">Pilot Setup</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Select a team of 10–15 employees across 2–3 roles for the pilot</div><div class="ci-desc">Include: 1 manager (meetings-heavy), developers (Jira users), and office staff (email-heavy) for diverse feedback</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Define success criteria before the pilot starts — not after</div><div class="ci-desc">Agree upfront: what does success look like? (e.g. 80% of pilot users still using it after 2 weeks)</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Measure time spent on email app each day for pilot users — before Eagle View</div><div class="ci-desc">Use OS screen time tools for a 3-day baseline before install — creates a measurable before/after comparison</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Select a team of 10–15 employees across 2–3 roles for the pilot</div><div class="ci-desc">Include: 1 manager (meetings-heavy), developers (Jira users), and office staff (email-heavy) for diverse feedback</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Define success criteria before the pilot starts — not after</div><div class="ci-desc">Agree upfront: what does success look like? (e.g. 80% of pilot users still using it after 2 weeks)</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Measure time spent on email app each day for pilot users — before Eagle View</div><div class="ci-desc">Use OS screen time tools for a 3-day baseline before install — creates a measurable before/after comparison</div></div><span class="ci-tag tag-data">DATA</span></div>
     <div class="sub">During the Pilot</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO or owner personally tries Eagle View for 5 full working days</div><div class="ci-desc">A CEO who has used the tool personally is 10x more effective at championing it — firsthand experience matters</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a mid-pilot check-in at day 14 — address any login or usability issues</div><div class="ci-desc">Day-14 issues that aren't fixed lose users permanently — act fast on early feedback</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO or owner personally tries Eagle View for 5 full working days</div><div class="ci-desc">A CEO who has used the tool personally is 10x more effective at championing it — firsthand experience matters</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a mid-pilot check-in at day 14 — address any login or usability issues</div><div class="ci-desc">Day-14 issues that aren't fixed lose users permanently — act fast on early feedback</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
     <div class="sub">Pilot Conclusion</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Collect structured feedback at day 30: satisfaction score, time saved estimate, would pay for it?</div><div class="ci-desc">The "would you pay for this?" question is the most honest signal of real value — not just politeness</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare screen time on email app before vs. after — document the reduction</div><div class="ci-desc">A 20% reduction in email-app time translates to hard data for the ROI calculation in Phase 3</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Collect structured feedback at day 30: satisfaction score, time saved estimate, would pay for it?</div><div class="ci-desc">The "would you pay for this?" question is the most honest signal of real value — not just politeness</div></div><span class="ci-tag tag-pilot">PILOT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare screen time on email app before vs. after — document the reduction</div><div class="ci-desc">A 20% reduction in email-app time translates to hard data for the ROI calculation in Phase 3</div></div><span class="ci-tag tag-data">DATA</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 2..."></textarea></div>
   </div>
 </div>
@@ -446,16 +476,16 @@ body {
   </div>
   <div class="phase-body" id="body-p3">
     <div class="sub">Time Savings Calculation</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate average time saved per employee per day from pilot data</div><div class="ci-desc">If pilot users saved 20 minutes/day on average, that is the baseline for the company-wide projection</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Convert time saved to monetary value: [employees] × [time saved/day] × [hourly cost] × [working days]</div><div class="ci-desc">Example: 100 people × 20min/day × £25/hr × 250 days = £208,000/year in recovered productivity</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Factor in missed-meeting reduction — calculate cost of rescheduling per employee per month</div><div class="ci-desc">If each employee misses 1 meeting/month and rescheduling takes 30 min, that is 50 person-hours/month saved</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate average time saved per employee per day from pilot data</div><div class="ci-desc">If pilot users saved 20 minutes/day on average, that is the baseline for the company-wide projection</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Convert time saved to monetary value: [employees] × [time saved/day] × [hourly cost] × [working days]</div><div class="ci-desc">Example: 100 people × 20min/day × £25/hr × 250 days = £208,000/year in recovered productivity</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Factor in missed-meeting reduction — calculate cost of rescheduling per employee per month</div><div class="ci-desc">If each employee misses 1 meeting/month and rescheduling takes 30 min, that is 50 person-hours/month saved</div></div><span class="ci-tag tag-roi">ROI</span></div>
     <div class="sub">Cost Comparison</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare Eagle View's annual cost against the projected productivity gain</div><div class="ci-desc">Even at enterprise pricing, the ROI ratio is typically 10:1 or better — document this clearly</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare against alternatives: Microsoft's own tools, other sidebar apps, custom development</div><div class="ci-desc">Microsoft Viva costs 5–10x more per user per month and requires IT infrastructure — Eagle View requires neither</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate break-even point in days (typically under 14 days for a 100-person team)</div><div class="ci-desc">Break-even = [total annual cost] ÷ [daily productivity value recovered] — present this as the single most important number</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare Eagle View's annual cost against the projected productivity gain</div><div class="ci-desc">Even at enterprise pricing, the ROI ratio is typically 10:1 or better — document this clearly</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Compare against alternatives: Microsoft's own tools, other sidebar apps, custom development</div><div class="ci-desc">Microsoft Viva costs 5–10x more per user per month and requires IT infrastructure — Eagle View requires neither</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate break-even point in days (typically under 14 days for a 100-person team)</div><div class="ci-desc">Break-even = [total annual cost] ÷ [daily productivity value recovered] — present this as the single most important number</div></div><span class="ci-tag tag-roi">ROI</span></div>
     <div class="sub">Strategic Value</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Document the signal value: companies that invest in employee productivity tools attract better talent</div><div class="ci-desc">"We give our team the best tools" is a recruiting and retention message — hard to quantify but real</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Produce a one-page ROI summary to share with board or co-founders if needed</div><div class="ci-desc">Problem → Solution → Cost → Value → Payback period → Recommendation. One page, clear decision</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Document the signal value: companies that invest in employee productivity tools attract better talent</div><div class="ci-desc">"We give our team the best tools" is a recruiting and retention message — hard to quantify but real</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Produce a one-page ROI summary to share with board or co-founders if needed</div><div class="ci-desc">Problem → Solution → Cost → Value → Payback period → Recommendation. One page, clear decision</div></div><span class="ci-tag tag-exec">EXEC</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 3..."></textarea></div>
   </div>
 </div>
@@ -477,14 +507,14 @@ body {
   </div>
   <div class="phase-body" id="body-p4">
     <div class="sub">Data Privacy</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Repeat the network capture for Gmail, Jira and Slack: Eagle View does not send your email, calendar, chat or task content to PearlFox's servers</div><div class="ci-desc">The app on the employee's desktop reads content directly from Microsoft and Google. Licensing records (email, device ID, country, payments, student and company records) are held on Supabase. A first test on 27 Oct 2026 (Microsoft sign-in only, about 10 minutes) saw mail, calendar and chat traffic go to Microsoft, and one small request (577 bytes out) to the licensing server. A capture shows where data goes, not that nothing else is ever sent. Re-check at every release.</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm what mail content is read: the list uses sender, subject and time; a message body is read when you open it</div><div class="ci-desc">The mail list uses unread count, sender, subject and time. The body of a message is read when you open it, and for the Incidents and Learn4U rows the newest matching mail is read automatically. Bodies are kept in memory only.</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm: all tokens stored locally and encrypted by the OS keychain</div><div class="ci-desc">Auth tokens are stored in the OS-level secure storage — not in plain text files or a shared database</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm GDPR position: mail and calendar content stays on the device; licensing records are held on a server</div><div class="ci-desc">Eagle View has a licensing backend (Supabase, Tokyo) holding email, device ID, country, payment, student and company records. GDPR duties still apply to that data: legal bases, retention, transfers and data-subject requests. Have a lawyer review.</div></div><span class="ci-tag tag-legal">LEGAL</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Repeat the network capture for Gmail, Jira and Slack: Eagle View does not send your email, calendar, chat or task content to PearlFox's servers</div><div class="ci-desc">The app on the employee's desktop reads content directly from Microsoft and Google. Licensing records (email, device ID, country, payments, student and company records) are held on Supabase. A first test on 27 Oct 2026 (Microsoft sign-in only, about 10 minutes) saw mail, calendar and chat traffic go to Microsoft, and one small request (577 bytes out) to the licensing server. A capture shows where data goes, not that nothing else is ever sent. Re-check at every release.</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm what mail content is read: the list uses sender, subject and time; a message body is read when you open it</div><div class="ci-desc">The mail list uses unread count, sender, subject and time. The body of a message is read when you open it, and for the Incidents and Learn4U rows the newest matching mail is read automatically. Bodies are kept in memory only.</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm: all tokens stored locally and encrypted by the OS keychain</div><div class="ci-desc">Auth tokens are stored in the OS-level secure storage — not in plain text files or a shared database</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm GDPR position: mail and calendar content stays on the device; licensing records are held on a server</div><div class="ci-desc">Eagle View has a licensing backend (Supabase, Tokyo) holding email, device ID, country, payment, student and company records. GDPR duties still apply to that data: legal bases, retention, transfers and data-subject requests. Have a lawyer review.</div></div><span class="ci-tag tag-legal">LEGAL</span></div>
     <div class="sub">IT Approval</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the API permission list with IT: User.Read, Mail.Read, Calendars.Read — read-only</div><div class="ci-desc">These are the minimum necessary permissions — no write access, no admin access, no user impersonation</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm IT can revoke Eagle View access at any time via Azure AD without touching employee machines</div><div class="ci-desc">IT admin can delete the app registration in Azure AD and all employees are instantly signed out — full control retained</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Get written IT sign-off before the company-wide rollout decision</div><div class="ci-desc">A CEO decision without IT sign-off causes painful reversals later — get IT onboard at this stage, not after</div></div><span class="ci-tag tag-legal">LEGAL</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the API permission list with IT: User.Read, Mail.Read, Calendars.Read — read-only</div><div class="ci-desc">These are the minimum necessary permissions — no write access, no admin access, no user impersonation</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm IT can revoke Eagle View access at any time via Azure AD without touching employee machines</div><div class="ci-desc">IT admin can delete the app registration in Azure AD and all employees are instantly signed out — full control retained</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Get written IT sign-off before the company-wide rollout decision</div><div class="ci-desc">A CEO decision without IT sign-off causes painful reversals later — get IT onboard at this stage, not after</div></div><span class="ci-tag tag-legal">LEGAL</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 4..."></textarea></div>
   </div>
 </div>
@@ -506,13 +536,13 @@ body {
   </div>
   <div class="phase-body" id="body-p5">
     <div class="sub">Pricing Tiers</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Free tier reviewed — determine which features are available without cost</div><div class="ci-desc">Core features (mail, meetings, Jira, world clock, notes) are available free — sufficient for initial adoption</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Pro tier evaluated — cloud sync, all integrations, unlimited devices, priority support</div><div class="ci-desc">~$5/user/month — for a 100-person company this is ~$500/month — well under the cost of 1 hour of lost productivity</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Team tier considered — shared workspace, admin portal, volume discount</div><div class="ci-desc">~$3/user/month at team scale — single invoice, central management, consistent settings for all employees</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Free tier reviewed — determine which features are available without cost</div><div class="ci-desc">Core features (mail, meetings, Jira, world clock, notes) are available free — sufficient for initial adoption</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Pro tier evaluated — cloud sync, all integrations, unlimited devices, priority support</div><div class="ci-desc">~$5/user/month — for a 100-person company this is ~$500/month — well under the cost of 1 hour of lost productivity</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Team tier considered — shared workspace, admin portal, volume discount</div><div class="ci-desc">~$3/user/month at team scale — single invoice, central management, consistent settings for all employees</div></div><span class="ci-tag tag-exec">EXEC</span></div>
     <div class="sub">Total Cost of Ownership</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate IT setup time cost (one-time): Azure AD registration + deployment = ~4–8 hours IT time</div><div class="ci-desc">One-time cost — amortised over the tool's lifetime it is negligible</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate ongoing cost: software licence + 1h IT maintenance per quarter</div><div class="ci-desc">Eagle View has no server to maintain, no database to manage, no custom integration to build — ongoing cost is near zero</div></div><span class="ci-tag tag-roi">ROI</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision: select the appropriate tier and confirm budget approval with finance</div><div class="ci-desc">Sign off on annual or monthly billing — annual is typically 20% cheaper and shows commitment to the tool</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate IT setup time cost (one-time): Azure AD registration + deployment = ~4–8 hours IT time</div><div class="ci-desc">One-time cost — amortised over the tool's lifetime it is negligible</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Calculate ongoing cost: software licence + 1h IT maintenance per quarter</div><div class="ci-desc">Eagle View has no server to maintain, no database to manage, no custom integration to build — ongoing cost is near zero</div></div><span class="ci-tag tag-roi">ROI</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision: select the appropriate tier and confirm budget approval with finance</div><div class="ci-desc">Sign off on annual or monthly billing — annual is typically 20% cheaper and shows commitment to the tool</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 5..."></textarea></div>
   </div>
 </div>
@@ -534,14 +564,14 @@ body {
   </div>
   <div class="phase-body" id="body-p6">
     <div class="sub">The Four CEO Decisions</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 1: Approve the company-wide rollout — YES or NO</div><div class="ci-desc">Based on pilot results, ROI calculation, and IT sign-off — this is a binary decision. If YES, set a go-live date</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 2: Choose the pricing tier — Free, Pro, or Team</div><div class="ci-desc">Free is fine to start; move to Team tier when company-wide settings sync and admin portal are needed</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 3: Nominate an internal Eagle View owner (IT lead or ops manager)</div><div class="ci-desc">Without a named owner, updates slip, feedback goes unaddressed, and adoption declines — name someone today</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 4: Set the go-live date — no more than 3 weeks from sign-off</div><div class="ci-desc">Decisions with no date attached never ship — commit to a specific date and communicate it company-wide</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 1: Approve the company-wide rollout — YES or NO</div><div class="ci-desc">Based on pilot results, ROI calculation, and IT sign-off — this is a binary decision. If YES, set a go-live date</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 2: Choose the pricing tier — Free, Pro, or Team</div><div class="ci-desc">Free is fine to start; move to Team tier when company-wide settings sync and admin portal are needed</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 3: Nominate an internal Eagle View owner (IT lead or ops manager)</div><div class="ci-desc">Without a named owner, updates slip, feedback goes unaddressed, and adoption declines — name someone today</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decision 4: Set the go-live date — no more than 3 weeks from sign-off</div><div class="ci-desc">Decisions with no date attached never ship — commit to a specific date and communicate it company-wide</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
     <div class="sub">Communication</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO sends a personal announcement to the whole company about Eagle View</div><div class="ci-desc">Adoption doubles when the CEO endorses a tool personally — "I use this every day" carries more weight than any training session</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Mention Eagle View in the next all-hands meeting with a live 60-second demo</div><div class="ci-desc">A 60-second live demo from leadership is more effective than a 10-page policy document for driving adoption</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Include Eagle View in the company's standard IT onboarding kit from go-live date onwards</div><div class="ci-desc">Every new hire gets it on day one — no need to run rollout programmes again as the team grows</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO sends a personal announcement to the whole company about Eagle View</div><div class="ci-desc">Adoption doubles when the CEO endorses a tool personally — "I use this every day" carries more weight than any training session</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Mention Eagle View in the next all-hands meeting with a live 60-second demo</div><div class="ci-desc">A 60-second live demo from leadership is more effective than a 10-page policy document for driving adoption</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Include Eagle View in the company's standard IT onboarding kit from go-live date onwards</div><div class="ci-desc">Every new hire gets it on day one — no need to run rollout programmes again as the team grows</div></div><span class="ci-tag tag-exec">EXEC</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 6..."></textarea></div>
   </div>
 </div>
@@ -563,15 +593,15 @@ body {
   </div>
   <div class="phase-body" id="body-p7">
     <div class="sub">Week 1 — IT Preparation</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT registers Eagle View in Azure AD and grants admin consent</div><div class="ci-desc">Takes 30 minutes for a competent IT admin — sets the foundation for SSO login for all employees</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT packages the installer for silent push via Intune (Windows) and JAMF (Mac)</div><div class="ci-desc">Silent install means no employee action required — they open their laptop and Eagle View is already there</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT registers Eagle View in Azure AD and grants admin consent</div><div class="ci-desc">Takes 30 minutes for a competent IT admin — sets the foundation for SSO login for all employees</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT packages the installer for silent push via Intune (Windows) and JAMF (Mac)</div><div class="ci-desc">Silent install means no employee action required — they open their laptop and Eagle View is already there</div></div><span class="ci-tag tag-tech">TECH</span></div>
     <div class="sub">Week 2 — Launch</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Deploy the installer to all machines on the announced go-live date</div><div class="ci-desc">IT pushes to all machines in one batch — Eagle View appears in the Applications folder without user action</div></div><span class="ci-tag tag-tech">TECH</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO or manager runs a 20-minute all-hands walkthrough on launch day</div><div class="ci-desc">Show the widget opening, mail count, meeting countdown, ⌘+E shortcut — 5 minutes of demo covers 90% of questions</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Distribute a 1-page "Getting Started" guide to all employees</div><div class="ci-desc">What it is, how to open it, how to log in, how to customise — one page maximum, no jargon</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Deploy the installer to all machines on the announced go-live date</div><div class="ci-desc">IT pushes to all machines in one batch — Eagle View appears in the Applications folder without user action</div></div><span class="ci-tag tag-tech">TECH</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">CEO or manager runs a 20-minute all-hands walkthrough on launch day</div><div class="ci-desc">Show the widget opening, mail count, meeting countdown, ⌘+E shortcut — 5 minutes of demo covers 90% of questions</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Distribute a 1-page "Getting Started" guide to all employees</div><div class="ci-desc">What it is, how to open it, how to log in, how to customise — one page maximum, no jargon</div></div><span class="ci-tag tag-exec">EXEC</span></div>
     <div class="sub">Weeks 3–4 — Embed</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a "Tips & Tricks" message in week 3 to surface advanced features</div><div class="ci-desc">Highlight: world clock, notes with reminders, drag-to-reorder, lock/pin — features users discover late but love</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Track adoption rate at end of week 4 — target 80%+ actively using it</div><div class="ci-desc">Follow up personally with team leads whose teams show low adoption — often a single login issue blocks a whole team</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a "Tips & Tricks" message in week 3 to surface advanced features</div><div class="ci-desc">Highlight: world clock, notes with reminders, drag-to-reorder, lock/pin — features users discover late but love</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Track adoption rate at end of week 4 — target 80%+ actively using it</div><div class="ci-desc">Follow up personally with team leads whose teams show low adoption — often a single login issue blocks a whole team</div></div><span class="ci-tag tag-data">DATA</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 7..."></textarea></div>
   </div>
 </div>
@@ -593,14 +623,14 @@ body {
   </div>
   <div class="phase-body" id="body-p8">
     <div class="sub">Measure the Impact</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Measure: email-app screen time before vs. 90 days after deployment</div><div class="ci-desc">Use OS screen time reports — a 15–25% reduction is the typical outcome in the first 90 days</div></div><span class="ci-tag tag-data">DATA</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Survey: "Since Eagle View, I miss fewer meetings" — track the % who agree</div><div class="ci-desc">Meeting attendance improvement is often the single biggest value driver for executive teams</div></div><span class="ci-tag tag-data">DATA</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Survey: NPS score for Eagle View — "How likely are you to recommend this to a colleague?"</div><div class="ci-desc">An NPS above 40 indicates strong genuine value; below 20 means core issues need fixing before expansion</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Measure: email-app screen time before vs. 90 days after deployment</div><div class="ci-desc">Use OS screen time reports — a 15–25% reduction is the typical outcome in the first 90 days</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Survey: "Since Eagle View, I miss fewer meetings" — track the % who agree</div><div class="ci-desc">Meeting attendance improvement is often the single biggest value driver for executive teams</div></div><span class="ci-tag tag-data">DATA</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Survey: NPS score for Eagle View — "How likely are you to recommend this to a colleague?"</div><div class="ci-desc">An NPS above 40 indicates strong genuine value; below 20 means core issues need fixing before expansion</div></div><span class="ci-tag tag-data">DATA</span></div>
     <div class="sub">Decisions at 90 Days</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Renew the annual licence / subscription based on results</div><div class="ci-desc">If adoption is above 70% and NPS is above 30 — renew immediately, no further evaluation needed</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Evaluate expanding to the Team tier for cloud-synced settings and admin portal</div><div class="ci-desc">As the team grows beyond 50 active users, centrally managed settings become more valuable than individual customisation</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the 90-day results internally — celebrate the win publicly</div><div class="ci-desc">Publicising results (time saved, meeting improvements) reinforces the tool's value and sustains adoption long-term</div></div><span class="ci-tag tag-exec">EXEC</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Produce a 1-page written case study: the before, the decision, the result</div><div class="ci-desc">A written case study is valuable for your own records, for the Eagle View team, and for your company's productivity story</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Renew the annual licence / subscription based on results</div><div class="ci-desc">If adoption is above 70% and NPS is above 30 — renew immediately, no further evaluation needed</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Evaluate expanding to the Team tier for cloud-synced settings and admin portal</div><div class="ci-desc">As the team grows beyond 50 active users, centrally managed settings become more valuable than individual customisation</div></div><span class="ci-tag tag-dec">DECIDE</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the 90-day results internally — celebrate the win publicly</div><div class="ci-desc">Publicising results (time saved, meeting improvements) reinforces the tool's value and sustains adoption long-term</div></div><span class="ci-tag tag-exec">EXEC</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Produce a 1-page written case study: the before, the decision, the result</div><div class="ci-desc">A written case study is valuable for your own records, for the Eagle View team, and for your company's productivity story</div></div><span class="ci-tag tag-exec">EXEC</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 8..."></textarea></div>
   </div>
 </div>
@@ -630,9 +660,11 @@ function scrollTo(id) {
   document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function tc(el) {
+function tc(el, ev) {
   const cb = el.querySelector('input[type="checkbox"]');
-  cb.checked = !cb.checked;
+  // A click on the box itself has already flipped it natively. Flipping again here undid it,
+  // so the box looked dead. Only flip for clicks on the rest of the row.
+  if (!(ev && ev.target === cb)) cb.checked = !cb.checked;
   el.classList.toggle('checked', cb.checked);
   updateProgress();
   save();
