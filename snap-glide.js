@@ -15,6 +15,7 @@
   // People who ask for less motion get normal scrolling.
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  var PHONE_GLIDE_MS = 950;  // phones: every hop takes exactly this long, whatever its length
   var MAX_GLIDE_MS = 1600;   // safety: the glide itself never runs longer than this
   var MAX_LOCK_MS = 4500;    // safety: input is never locked longer than this in total
   var COOLDOWN_MS = 60;      // swallow input for this long after arriving (was 300: a scroll started just after landing was lost)
@@ -31,16 +32,73 @@
 
   // The things inside a section that must not be cut in half by the top or bottom of the screen: the heading block, and every card /
   // step / pill (the children of any grid or flex row directly inside the section's .si). Measured live.
-  var itemsOf = function (section) {
+  // A grid / flex row contributes its children. A big plain block (the download section's .dli: title, text and the cards in one div) is looked
+  // into as well, so its cards can sit on different screens; small blocks (the heading) stay whole.
+  var flatten = function (el, out, depth) {
+    var kids = el.children, d = kids.length > 1 ? getComputedStyle(el).display : '';
+    if (d === 'grid' || d === 'flex' || d === 'inline-flex') Array.prototype.forEach.call(kids, function (k) { out.push(k); });
+    else if (kids.length > 1 && depth < 2 && !el.classList.contains('shd') && el.offsetHeight > window.innerHeight * 0.6) Array.prototype.forEach.call(kids, function (k) { flatten(k, out, depth + 1); });
+    else out.push(el);
+  };
+  var itemEls = function (section) {
     var out = [];
-    Array.prototype.forEach.call(section.querySelectorAll('.si > *'), function (el) {
-      var kids = el.children, d = kids.length > 1 ? getComputedStyle(el).display : '';
-      if (d === 'grid' || d === 'flex' || d === 'inline-flex') Array.prototype.forEach.call(kids, function (k) { out.push(k); }); else out.push(el);
-    });
-    return out.map(function (el) { var r = el.getBoundingClientRect(); return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY }; })
+    Array.prototype.forEach.call(section.querySelectorAll('.si > *'), function (el) { flatten(el, out, 0); });
+    return out;
+  };
+  var itemsOf = function (section) {
+    return itemEls(section).map(function (el) { var r = el.getBoundingClientRect(); return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY }; })
       .sort(function (x, y) { return x.top - y.top; });
   };
   var navHeight = function () { var n = document.querySelector('nav'); return n ? n.getBoundingClientRect().height : 0; };
+
+  // PHONE PAGES (owner, 2026-12-08: "adapt the things into the right place on the snap"). A phone section taller than the screen (features,
+  // feedback + footer) used to get its LAST stop pinned to the section's bottom edge, so that screen repeated the cards of the screen before
+  // and a card was sliced under the top bar. Now each such section is cut into whole screens: a card that would not fit whole at the bottom of
+  // a screen is pushed (a margin-top) to the top of the next one, just under the nav, and the section is padded to an exact number of screens.
+  // The stops are then exactly top + k * screen height: nothing is cut, nothing is shown twice. Phones only (<= 720px); desktop is untouched.
+  var PAGE_PAD = 14, PAGE_FOOT = 10, pageVh = 0, pageW = 0;
+  // Layout position, ignoring transforms: cards that have not scrolled into view yet sit 36px low (the .rv reveal), which would put every pushed card 36px off.
+  var layoutTop = function (el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  var phoneNow = function () { return !!(window.matchMedia && window.matchMedia('(max-width: 720px)').matches); };
+  var paginateNow = function () {
+    var vh = window.innerHeight, nav = navHeight(), foot = document.querySelector('footer');
+    sections.forEach(function (sec) { sec.style.paddingBottom = ''; sec.removeAttribute('data-pages'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pushed]'), function (el) { el.style.marginTop = ''; el.removeAttribute('data-pushed'); });
+    if (foot) { foot.style.paddingBottom = ''; foot.style.minHeight = ''; }
+    pageVh = vh; pageW = window.innerWidth;
+    if (!phoneNow()) return;
+    sections.forEach(function (sec, n) {
+      var last = n === sections.length - 1 && !!foot, els = itemEls(sec);
+      if (!els.length) return;                                   // the hero (two plain screens) has none
+      if (last) els.push(foot);
+      var top = layoutTop(sec), endY = function () { return last ? document.documentElement.scrollHeight : top + sec.offsetHeight; };
+      if (endY() - top <= vh * 1.02) return;                     // one screen: a single stop, as before
+      var page = 0;
+      els.forEach(function (el) {
+        var t = layoutTop(el), b = t + el.offsetHeight, pageTop = top + page * vh;
+        if (b > pageTop + vh - PAGE_FOOT && t > pageTop + nav + PAGE_PAD + 6) {   // does not fit whole, and is not already the first of its screen
+          page++;
+          el.style.marginTop = Math.round(top + page * vh + nav + PAGE_PAD - t) + 'px';
+          el.setAttribute('data-pushed', '');
+        }
+      });
+      var total = endY() - top, pages = Math.max(page + 1, Math.ceil((total - 3) / vh)), extra = Math.round(pages * vh - total);
+      if (extra > 0) {
+        var host = last ? foot : sec;
+        host.style.paddingBottom = (parseFloat(getComputedStyle(host).paddingBottom) + extra) + 'px';
+        if (last && endY() < top + pages * vh - 1) foot.style.minHeight = (foot.offsetHeight + (top + pages * vh - endY())) + 'px';   // a footer with a min-height ignores padding
+      }
+      sec.setAttribute('data-pages', String(pages));
+    });
+  };
+  // While the pages are cut, CSS transitions are off (html.ev-paging, index-snap.css): the platform cards have `transition: all`, so a margin put back to 0 for the
+  // measurement would still be animating when it is read, and the push came out as ~0.
+  var paginate = function () {
+    var root = document.documentElement;
+    root.classList.add('ev-paging');
+    try { paginateNow(); } finally { void root.offsetHeight; root.classList.remove('ev-paging'); }
+  };
+  paginate();
 
   // The resting places, top to bottom. A section no taller than the window has one: its top. A taller one (a phone, a very short
   // window) has several: each next place puts the first card/step that would be cut off by the bottom of the screen at the top
@@ -50,8 +108,9 @@
     sections.forEach(function (s, n) {
       var top = Math.round(s.getBoundingClientRect().top + window.scrollY), y = top;
       var bottom = n === sections.length - 1 ? document.documentElement.scrollHeight : top + s.offsetHeight;   // the last section owns the footer
-      var mine = [top];
-      if (bottom - top > vh * 1.02) {
+      var mine = [top], pages = +s.getAttribute('data-pages') || 0, k;
+      if (pages) { for (k = 1; k < pages; k++) mine.push(Math.round(top + k * pageVh)); }
+      else if (bottom - top > vh * 1.02) {
         var items = itemsOf(s), guard = 0;
         while (bottom > y + vh + 4 && guard++ < 40) {
           var edge = y + vh, cut = null, i;
@@ -100,7 +159,9 @@
   var glideTo = function (target) {
     var started = performance.now(), from = window.scrollY, dist = Math.abs(target - from);
     var phone = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
-    var duration = Math.min(MAX_GLIDE_MS, phone ? 700 + 0.35 * dist : 260 + 0.225 * dist);
+    // Phones: ONE fixed time for every hop (owner, 2026-12-08: "same transition in between each docker"). The old 700 ms + 0.35 ms/px made a
+    // half-screen hop (a card stop, 438px = 853 ms) feel different from a full screen (844px = 995 ms). Desktop and tablet keep the pearlfox timing.
+    var duration = phone ? PHONE_GLIDE_MS : Math.min(MAX_GLIDE_MS, 260 + 0.225 * dist);
     gliding = true; afterPause = false; hardUntil = started + MAX_LOCK_MS; calmUntil = started + QUIET_MS;   // this glide uses up the run that started it
     var step = function () {
       var now = performance.now(), done = now - started >= duration;
@@ -218,6 +279,21 @@
   var queueSettle = function () { clearTimeout(settleTimer); settleTimer = setTimeout(settle, SETTLE_IDLE_MS); };
   window.addEventListener('scroll', function () { if (!gliding) queueSettle(); }, { passive: true });
   window.addEventListener('resize', queueSettle);
+
+  // Re-cut the pages when the text reflows (fonts, load) and on a REAL size change (rotation, window resize). A phone's address bar sliding in
+  // and out changes the height by under ~120px: that must not re-lay the page out under a finger, so it is ignored.
+  var repaginateTimer = 0;
+  var repaginate = function (force) {
+    if (!force && window.innerWidth === pageW && Math.abs(window.innerHeight - pageVh) < 120) return;
+    if (gliding || touching) { clearTimeout(repaginateTimer); repaginateTimer = setTimeout(function () { repaginate(force); }, 300); return; }
+    var was = window.scrollY, hadPages = !!document.querySelector('[data-pages]');
+    paginate();
+    if (hadPages || document.querySelector('[data-pages]')) window.scrollTo({ top: nearest(), behavior: 'instant' });
+    else window.scrollTo({ top: was, behavior: 'instant' });
+  };
+  window.addEventListener('load', function () { repaginate(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { repaginate(true); });
+  window.addEventListener('resize', function () { clearTimeout(repaginateTimer); repaginateTimer = setTimeout(function () { repaginate(false); }, 200); });
 
   // From here the page is ours: phones and tablets stop scrolling by themselves (see the touch note at the top).
   document.documentElement.classList.add('ev-snap');

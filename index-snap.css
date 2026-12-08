@@ -66,8 +66,22 @@ h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
    and feedback are two. snap-glide.js puts a card or step at the top of the screen on each stop, never cutting one in half. ===== */
 @media (max-width:720px){
   :root{--nav-h:61px;--foot-h:190px;}
-  .hero{padding:calc(var(--nav-h) + 14px) 22px 24px;}
-  .hi{gap:0;}
+  /* The hero is TWO screens on a phone (owner, 2026-12-08: "the panel is not visible with the floating box"). Screen 1 is the text (.ht), screen 2 is the app panel with its three floating chips (.hm). snap-glide.js gives a section taller than the window one stop per screen. */
+  .hero{display:block;min-height:0;padding:0;}
+  .hi{display:block;gap:0;max-width:none;margin:0;}
+  .ht{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:calc(var(--nav-h) + 14px) 22px 24px;display:grid;align-content:center;justify-items:stretch;}
+  .ht .hbadge,.ht .hlogo{justify-self:start;}
+
+  /* screen 2: the panel is centred under the nav, its height known from its width (the screenshot is 444x1228), so the chips can be placed against it with plain maths. --pw never lets the chips (about 110px wide, 22px tucked behind the panel edge) run off a narrow screen, nor the panel run taller than the screen. */
+  .hm{--pw:min(196px,calc(100vw - 196px),calc((100dvh - var(--nav-h) - 56px) * 444 / 1228));--ph:calc(var(--pw) * 1228 / 444);--pt:calc(var(--nav-h) + (100dvh - var(--nav-h) - var(--ph)) / 2);display:block;position:relative;left:0;flex:none;width:100%;height:100vh;height:100dvh;animation:none;}
+  .hm .asb{position:absolute;left:50%;top:var(--pt);width:var(--pw);max-width:none;margin-left:calc(var(--pw) / -2);}
+  .hm .fc{display:block;padding:9px 12px;border-radius:10px;}
+  .hm .fcl{font-size:8px;margin-bottom:3px;letter-spacing:.8px;}
+  .hm .fcv{font-size:13px;}
+  .hm .fcs{font-size:9px;margin-top:2px;}
+  .hm .fc1{top:calc(var(--pt) + var(--ph) * .05);right:calc(50% + var(--pw) / 2 - 22px);left:auto;bottom:auto;}
+  .hm .fc2{top:calc(var(--pt) + var(--ph) * .36);left:calc(50% + var(--pw) / 2 - 22px);right:auto;bottom:auto;}
+  .hm .fc3{top:calc(var(--pt) + var(--ph) * .74);right:calc(50% + var(--pw) / 2 - 22px);left:auto;bottom:auto;}
   .hbadge{margin-bottom:14px;padding:6px 14px;font-size:10px;letter-spacing:1.5px;}
   .hlogo{width:46px;height:46px;margin-bottom:10px;}
   h1.hh{font-size:clamp(36px,11vw,50px);letter-spacing:-1.8px;margin-bottom:14px;}
@@ -134,3 +148,11 @@ h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
   .fcard{padding:20px 20px;}
   .fcard p{font-size:13.5px;line-height:1.55;}
 }
+
+/* ===== PHONES AND TABLETS (960px and narrower): glow orbs without the blur (owner, 2026-12-08: "the first move sticks"). Each orb is a 400-700px circle with filter:blur(80px) that also drifts all the time; on a phone the GPU had to re-blur it while the first glide started, and the hop from the hero to features dropped to about 30 fps (8 frames of 67-83 ms; with the blur off: 0 slow frames). The radial gradient already fades to nothing by itself, so the picture is the same. Desktop keeps the blur untouched. ===== */
+@media (max-width:960px){
+  .orb{filter:none;}
+}
+
+/* while snap-glide.js cuts the phone pages it measures cards that may have `transition: all`; no transitions for that moment (see paginate()) */
+html.ev-paging *{transition:none !important;}
