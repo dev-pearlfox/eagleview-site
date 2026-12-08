@@ -54,8 +54,11 @@
 <!-- Shared design tokens, keyframes, nav lockup, panel effects, and chip
      styles live in one file so both home + payment pages stay in sync. -->
 <link rel="stylesheet" href="eagleview-shared.css"/>
-<link rel="stylesheet" href="index.css"/>
+<link rel="stylesheet" href="eagleview-nav.css?v=20261208b"/>
+<link rel="stylesheet" href="index.css?v=20261208e"/>
+<link rel="stylesheet" href="index-snap.css?v=20261208n"/>
   <script src="pf-counter.js" defer></script>
+  <script src="snap-glide.js?v=20261208c" defer></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -76,14 +79,14 @@
       <span class="nav-logo-target-word"><img src="wordmark.webp" alt="" class="nav-landing-img" decoding="async" fetchpriority="high"></span>
     </a>
     <div class="nv">
-      <a href="#features">Features</a><a href="#how">How it works</a>
-      <a href="#platforms">Platforms</a><a href="#themes">Themes</a><a href="#feedback">Happy Users</a>
+      <a href="#home">Home</a><a href="faq.html">FAQ</a><a href="security.html">Security</a><a href="it-admin.html">For IT admins</a>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     </div>
   </div>
 </nav>
 
 <main>
-<section class="hero">
+<section class="hero" id="home">
   <canvas id="hc"></canvas>
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="hi">
@@ -124,7 +127,7 @@
 
 <section class="so alt" id="features">
   <div class="si">
-    <div class="shd rv"><div class="ey">Features</div><h2 class="sh2">Everything you need,<br>nothing you don't</h2><p class="sp">All your work tools in one slim sidebar. Always visible, never in the way.</p></div>
+    <div class="shd rv"><div class="ey">Features</div><h2 class="sh2">Everything you need, <br>nothing you don't</h2><p class="sp">All your work tools in one slim sidebar. Always visible, never in the way.</p></div>
     <div class="fg">
       <div class="fcard rv"><div class="fico" style="background:linear-gradient(135deg,rgba(21,101,192,.15),rgba(13,71,161,.1));border:1px solid rgba(21,101,192,.25)">📧</div><h3>Unified Mail</h3><p>Connects to both Outlook and Gmail. See unread count, today's mails, and flagged items — all from one place.</p><span class="ftag g">Outlook + Gmail</span></div>
       <div class="fcard rv2"><div class="fico" style="background:linear-gradient(135deg,rgba(229,57,53,.15),rgba(183,28,28,.1));border:1px solid rgba(229,57,53,.25)">📅</div><h3>Live Meetings</h3><p>See today's calendar events with real-time countdown. One-click join for Teams and Google Meet calls.</p><span class="ftag o">● Live countdown</span></div>
@@ -331,6 +334,13 @@
     if (!el) return;
     const txt = 'Eagle View sits quietly on the edge of your screen — showing mails, meetings, tasks and more. One glance. Zero clicks.';
     if (reduced) { el.textContent = txt; return; }
+    // Keep the paragraph as tall as the FINISHED sentence from the start: the hero centres its content, so a paragraph that grows
+    // line by line would slide the heading, buttons and stats while it types.
+    const box = el.parentNode;
+    const reserve = () => { const now = el.textContent; box.style.minHeight = ''; el.textContent = txt; box.style.minHeight = box.offsetHeight + 'px'; el.textContent = now; };
+    reserve();
+    window.addEventListener('resize', reserve);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
     let i = 0;
     (function next(){
       if (i < txt.length) {

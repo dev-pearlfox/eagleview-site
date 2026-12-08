@@ -21,14 +21,6 @@
 }
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 64px;background:rgba(3,6,18,.6);backdrop-filter:blur(28px) saturate(1.4);border-bottom:1px solid rgba(0,229,255,.06);transition:all .4s;}
-nav.sc{background:rgba(3,6,18,.94);border-bottom-color:rgba(0,229,255,.14);box-shadow:0 4px 40px rgba(0,0,0,.6);}
-.nl{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:17px;font-weight:800;color:var(--tx);}
-.nv{display:flex;gap:32px;}
-.nv a{color:var(--tx2);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s;position:relative;padding-bottom:4px;}
-.nv a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--cy);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
-.nv a:hover{color:var(--cy);}
-.nv a:hover::after{transform:scaleX(1);}
 .nc{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FDA149,#FC8215);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 0 24px rgba(252,130,21,.28);transition:all .25s;position:relative;overflow:hidden;}
 .nc::after{content:'';position:absolute;top:0;left:-100%;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:beam 2.5s linear infinite;}
 .nc:hover{transform:translateY(-1px);box-shadow:0 0 44px rgba(255,104,32,.5),0 6px 20px rgba(255,104,32,.25);}
@@ -113,6 +105,10 @@ h1.hh{font-size:82px;font-weight:900;line-height:.93;letter-spacing:-3.5px;margi
 .hm{flex:0 0 auto;position:relative;animation:fadeUp .6s .15s ease both;left:-220px;}
 /* 2026-12-06: the frame no longer has its own navy background, orange border or box shadow. The screenshot is a see-through picture with a transparent strip on the left for the orange toggle tab, and the navy background showed there as a dark-blue band. The picture already has its own rounded corners. */
 .asb{width:215px;border-radius:18px;overflow:hidden;position:relative;animation:float1 7s ease-in-out infinite;}
+/* 2026-12-08: the orange border is back (owner: "orange border is missing on panel like the floating box"), the same orange as the floating chips (--fox). It is an overlay that starts where the real panel starts (6.6% from the left, same as the scan line), so the see-through strip with the orange toggle tab is NOT boxed in, which is why the old full-frame border was removed. Thin on all four sides (owner: "reduce the orange line as thin on four"): .5px and slightly see-through, with no glow at all (MEASURED: Chrome draws .5px exactly like 1px, 1 device px at 1x and 2 at 2x, so in Chrome the thin look comes from the see-through colour and the missing glow; a browser that honours half pixels may draw it finer; Safari not tested) (the old inner glow made the left and bottom edges look heavy). No outer glow either: the panel floats all the time and a glow filter would repaint every frame. */
+.asb::after{content:'';position:absolute;left:6.6%;top:0;right:0;bottom:0;border:.5px solid rgba(252,130,21,.8);border-radius:12px;pointer-events:none;z-index:9;}
+/* 2026-12-08: the three floating chips get the same thin orange line as the panel (owner: "do same for three floating box too"): same border as the panel (.5px, slightly see-through) and the orange glow around them removed (the black drop shadow stays). Landing page only: eagleview-shared.css is also loaded by eagleview_payment.html, which keeps its chips as they were. */
+.hm .fc{border:.5px solid rgba(252,130,21,.8);box-shadow:0 8px 32px #000;}
 .ah{padding:11px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#0D1F3A,#152A50,#0D1F3A);border-bottom:1px solid rgba(0,229,255,.1);position:relative;overflow:hidden;}
 .ah::after{content:'';position:absolute;top:0;left:-80%;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(0,229,255,.06),transparent);animation:beam 4s linear infinite;}
 .ahi{width:32px;height:32px;background:linear-gradient(135deg,#001628,#003B6F);border:1px solid rgba(0,229,255,.3);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,229,255,.2);}
@@ -245,7 +241,6 @@ footer{padding:38px 64px;display:flex;align-items:center;justify-content:space-b
 .rv3.in{opacity:1;transform:none;}
 
 @media(max-width:960px){
-  nav{padding:14px 24px;}.nv{display:none;}
   .hero{padding:90px 24px 60px;}
   .hi{flex-direction:column;gap:48px;}
   h1.hh{font-size:52px;letter-spacing:-2px;}
@@ -261,7 +256,6 @@ footer{padding:38px 64px;display:flex;align-items:center;justify-content:space-b
   .flinks{justify-content:center;}
 }
 @media(max-width:640px){
-  nav{padding:12px 18px;}
   .nc{padding:8px 16px;font-size:12px;}
   .hero{padding:76px 18px 48px;}
   h1.hh{font-size:38px;letter-spacing:-1.5px;}

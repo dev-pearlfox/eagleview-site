@@ -12,14 +12,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 a{color:var(--teal);}
 
 /* Header: brand on the left, the Eagle View documents and a way back to PearlFox on the right */
-.site-header{background:var(--navy);padding:0 2rem;}
-.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;}
-.brand{display:block;text-decoration:none;}
-.brand-name{color:#fff;font-size:1rem;font-weight:600;letter-spacing:.01em;}
-.brand-sub{color:rgba(255,255,255,.45);font-size:.78rem;margin-top:1px;}
-.header-links{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.82rem;}
-.header-links a{color:rgba(255,255,255,.6);text-decoration:none;}
-.header-links a:hover,.header-links a[aria-current="page"]{color:var(--teal);}
 
 /* Hero */
 .hero{background:linear-gradient(135deg,var(--navy) 0%,#0E2440 60%,#0D3A52 100%);padding:3.5rem 2rem 3rem;text-align:center;border-bottom:1px solid rgba(0,180,216,.2);}

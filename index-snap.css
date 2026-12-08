@@ -1,0 +1,136 @@
+/* index-snap.css - snap scroll for the landing page (owner, 2026-12-08: "implement the snap scroll and make the page according to the snap scroll").
+   One swipe / wheel notch / key press = exactly one section, like pearlfox.io. Done with the browser's own scroll-snap (no JS, so nothing can fight the scroll and a hard fling cannot skip a section: scroll-snap-stop:always).
+   Every section is made ONE SCREEN tall (min-height:100dvh, content centred under the fixed nav) so each stop shows one whole section and nothing from its neighbours.
+   Loaded after index.css; to undo, delete the <link> in index.html and this file. */
+
+:root{--nav-h:83px;--foot-h:120px;}
+
+/* no CSS scroll-snap: snap-glide.js moves the page (the browser snaps to the NEAREST place, so a small notch fell back; and it fights a scripted glide) */
+section[id]{scroll-margin-top:0;}
+/* touch screens: the browser's own fling would carry on past a stop (see snap-glide.js); the class is only set once that file is running */
+@media (pointer:coarse){html.ev-snap{touch-action:none;}}
+.div{display:none;}   /* the 1px lines between sections: each section is its own screen now */
+
+.so{min-height:100vh;min-height:100dvh;padding:calc(var(--nav-h) + 1.5vh) 64px 3vh;display:flex;flex-direction:column;justify-content:center;}
+.so > .si{width:100%;}
+.so.feedback-compact{min-height:calc(100vh - var(--foot-h));min-height:calc(100dvh - var(--foot-h));padding:calc(var(--nav-h) + 1.5vh) 64px 3vh;}
+footer{min-height:var(--foot-h);box-sizing:border-box;}
+
+/* section heads and cards scale with the screen HEIGHT so a short laptop screen (for example a 125% Windows laptop, about 700px of page) still shows the whole section */
+.shd{margin-bottom:clamp(18px,4.5vh,56px);}
+.sh2{font-size:clamp(32px,6vh,54px);margin-bottom:clamp(8px,1.6vh,18px);}
+.sp{font-size:clamp(14px,1.9vh,17px);line-height:1.6;}
+.ey{margin-bottom:clamp(8px,1.4vh,14px);}
+
+/* features: one line title, icon beside the card title (saves about 90px per row), so two rows of cards fit one screen */
+.so#features .sh2 br{display:none;}
+.shd .sp{max-width:min(760px,100%);}
+.fg{gap:clamp(12px,2vh,20px);}
+.fcard{padding:clamp(16px,2.8vh,30px);display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;align-content:start;}
+.fcard > p,.fcard > .ftag{grid-column:1 / -1;}
+.fcard > .ftag{justify-self:start;}
+.fico{width:clamp(38px,5.2vh,50px);height:clamp(38px,5.2vh,50px);font-size:clamp(19px,2.8vh,25px);margin-bottom:0;}
+.fcard h3{margin-bottom:0;}
+.fcard p{line-height:1.6;margin-top:clamp(8px,1.6vh,14px);}
+.ftag{margin-top:clamp(8px,1.6vh,16px);}
+
+/* hero: everything scales with the screen height; the tall app screenshot is the part that decides it */
+.hero{padding:calc(var(--nav-h) + 1vh) 64px 3vh;}
+h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
+.hlogo{width:clamp(46px,8vh,72px);height:clamp(46px,8vh,72px);margin-bottom:clamp(8px,2vh,18px);}
+.hsub{font-size:clamp(15px,2.1vh,18px);line-height:1.7;margin-bottom:clamp(18px,4.5vh,44px);}
+.hstats{margin-top:clamp(22px,6vh,64px);}
+.bp,.bs{padding-top:clamp(11px,1.7vh,15px);padding-bottom:clamp(11px,1.7vh,15px);}
+.asb{width:clamp(150px,29vh,215px);}
+
+/* sparse sections (how it works, platforms, themes) grow with the screen height so a full-screen stop looks full, not empty. Sizes only ever go UP from the original at taller screens. */
+:root{--sn:clamp(80px,13vh,116px);}
+.steps{gap:clamp(24px,3vw,48px);}
+.steps::before{top:calc(var(--sn) / 2);}
+.stn{width:var(--sn);height:var(--sn);font-size:clamp(22px,3.4vh,32px);margin-bottom:clamp(18px,3vh,32px);}
+.step h4{font-size:clamp(16px,2.5vh,22px);margin-bottom:clamp(8px,1.4vh,14px);}
+.step p{font-size:clamp(13px,1.9vh,16px);}
+
+.pc{gap:clamp(18px,3vh,30px);}
+.pcard{padding:clamp(28px,6vh,64px) clamp(28px,3vw,48px);}
+.pico{width:clamp(72px,10vh,96px);height:clamp(72px,10vh,96px);font-size:clamp(38px,5.4vh,52px);}
+.pcard h3{font-size:clamp(22px,3.2vh,30px);}
+.pcard p{font-size:clamp(14px,2vh,17px);}
+
+.tg{gap:clamp(12px,2vh,22px);}
+.tpill{padding:clamp(8px,1.4vh,14px) clamp(22px,3.4vh,36px) clamp(8px,1.4vh,14px) clamp(8px,1.4vh,14px);gap:clamp(12px,2vh,18px);}
+.tsw{width:clamp(36px,7vh,64px);height:clamp(36px,7vh,64px);}
+.tnm{font-size:clamp(14px,2.4vh,22px);}
+
+/* ===== PHONES (720px and narrower): same one-screen idea, made small. The hero, platforms and themes fit one screen; features, how it works, download
+   and feedback are two. snap-glide.js puts a card or step at the top of the screen on each stop, never cutting one in half. ===== */
+@media (max-width:720px){
+  :root{--nav-h:61px;--foot-h:190px;}
+  .hero{padding:calc(var(--nav-h) + 14px) 22px 24px;}
+  .hi{gap:0;}
+  .hbadge{margin-bottom:14px;padding:6px 14px;font-size:10px;letter-spacing:1.5px;}
+  .hlogo{width:46px;height:46px;margin-bottom:10px;}
+  h1.hh{font-size:clamp(36px,11vw,50px);letter-spacing:-1.8px;margin-bottom:14px;}
+  .hsub{font-size:15px;line-height:1.55;margin-bottom:20px;}
+  .hbtns{flex-wrap:nowrap;gap:10px;}
+  .bp,.bs{padding:12px 16px;font-size:13.5px;white-space:nowrap;}
+  .hstats{flex-wrap:nowrap;gap:0;margin-top:26px;}
+  .stat{padding:0 18px 0 0;}
+  .snum{font-size:26px;}
+  .slbl{font-size:9px;letter-spacing:1px;}
+
+  .so,.so.feedback-compact{padding:calc(var(--nav-h) + 14px) 20px 22px;}
+  .shd{margin-bottom:16px;}
+  .sh2{font-size:clamp(28px,8.4vw,34px);letter-spacing:-1.2px;}
+  .so#features .sh2 br{display:inline;}
+  .sp{font-size:14px;line-height:1.5;}
+
+  /* features: compact cards, icon beside the title */
+  .fg{gap:10px;}
+  .fcard{padding:14px 16px;column-gap:12px;}
+  .fico{width:36px;height:36px;font-size:19px;}
+  .fcard h3{font-size:16px;}
+  .fcard p{font-size:13px;line-height:1.5;margin-top:8px;}
+  .ftag{margin-top:8px;padding:3px 10px;}
+
+  /* how it works: a number on the left, the words on the right */
+  .steps{grid-template-columns:1fr;gap:14px;}
+  .step{display:grid;grid-template-columns:var(--sn) 1fr;column-gap:16px;text-align:left;align-items:center;}
+  .stn{grid-row:1 / span 2;margin:0;}
+  .step h4{align-self:end;margin-bottom:4px;}
+  .step p{align-self:start;}
+  :root{--sn:56px;}
+  .stn{font-size:18px;}
+
+  .pc{gap:14px;}
+  .pcard{flex-direction:row;gap:16px;padding:20px;align-items:center;}
+  .pico{width:56px;height:56px;font-size:30px;}
+  .pcard h3{font-size:20px;}
+  .pcard p{font-size:13.5px;}
+
+  .tg{gap:10px;}
+  .tpill{padding:7px 18px 7px 7px;gap:10px;}
+  .tsw{width:34px;height:34px;}
+  .tnm{font-size:14px;}
+
+  .dli h2{font-size:clamp(28px,8.4vw,34px);margin-bottom:10px;}
+  .dli>p{font-size:13px;line-height:1.45;margin-bottom:12px;}
+  .dlg{gap:10px;}
+  .dlc{padding:14px 16px;}
+  .dlch{margin-bottom:10px;}
+  .dlbs{gap:7px;}
+  .dlb{padding:8px 12px;}
+  .dlsec{padding-bottom:14px;}
+
+  .testigrid{gap:12px;}
+  .feedback-compact .testic{min-height:0;padding:18px;flex:1 1 100%;max-width:none;}
+  .testitxt{font-size:13.5px;line-height:1.6;margin-bottom:14px;}
+  footer{padding:28px 18px;}
+}
+
+/* ===== TABLETS (721-960px): index.css makes the feature cards one column here, which is two screens of cards. Two columns fit one screen. ===== */
+@media (min-width:721px) and (max-width:960px){
+  .fg{grid-template-columns:1fr 1fr;gap:14px;}
+  .fcard{padding:20px 20px;}
+  .fcard p{font-size:13.5px;line-height:1.55;}
+}

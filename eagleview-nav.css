@@ -1,0 +1,71 @@
+/* eagleview-nav.css: the Eagle View top bar. ONE file, used by index.html and the five document pages (faq, security, it-admin,
+   privacy, terms), so the bar looks and behaves the same everywhere (owner, 2026-12-08: "same docker for all tabs").
+   Logo on the left, the menu in the middle of the screen: Home, FAQ, Security, For IT admins, Privacy, Terms.
+
+   Self-contained on purpose: the document pages have their own colours and no global reset, so everything here is scoped to #nav and
+   uses its own fixed colours. The markup is the same on every page (copy it from index.html); only two things differ:
+     - the page you are on gets aria-current="page" on its menu link (shown in cyan);
+     - the document pages add class "nav-docs sc": the bar sits at the top and scrolls with the page edge (sticky) in the dark "scrolled" look,
+       and on narrow screens the menu drops to a second row (the landing page hides it there; its footer has the same links).
+   The payment page (eagleview_payment.html) shows only the logo, with the lockup rules that still live in eagleview-shared.css. */
+
+/* The document pages have no global reset: give the bar's own elements one (zero specificity, so the rules below always win). */
+:where(#nav){margin:0;padding:0;box-sizing:border-box;}
+:where(#nav *, #nav *::before, #nav *::after){margin:0;padding:0;box-sizing:border-box;}
+
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 64px;
+  background:rgba(3,6,18,.6);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);
+  border-bottom:1px solid rgba(0,229,255,.06);transition:all .4s;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.2;
+}
+#nav.sc{background:rgba(3,6,18,.94);border-bottom-color:rgba(0,229,255,.14);box-shadow:0 4px 40px rgba(0,0,0,.6);}
+
+/* container (1280px, centred) and the PearlFox logo lockup: icon and wordmark sit tight together */
+#nav .nwrap{position:relative;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+#nav .nl{display:flex;align-items:center;gap:12px;text-decoration:none;}
+#nav .nav-logo-target{display:flex;align-items:center;gap:0;width:244px;height:50px;opacity:1;text-decoration:none;}
+#nav .nav-logo-target-icon{width:47px;height:47px;flex-shrink:0;}
+#nav .nav-logo-target-word{width:188px;height:31px;margin-left:-34px;}
+#nav .nav-landing-img{display:block;width:100%;height:100%;object-fit:contain;}
+
+/* the menu: in the middle of the screen, whatever the logo's width */
+#nav .nv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);white-space:nowrap;}
+#nav .nv a{position:relative;padding-bottom:4px;color:#7A8FA8;text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s;}
+#nav .nv a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:#00E5FF;transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+#nav .nv a:hover,#nav .nv a[aria-current="page"]{color:#00E5FF;}
+#nav .nv a:hover::after,#nav .nv a[aria-current="page"]::after{transform:scaleX(1);}
+
+/* document pages: the bar stays at the top of the window (sticky, so the page needs no top padding) and the dark look is always on */
+#nav.nav-docs{position:sticky;top:0;}
+html:has(#nav.nav-docs){scroll-padding-top:96px;}   /* table-of-contents links must not hide a heading under the bar */
+
+@media (max-width:1120px){
+  #nav .nv{gap:13px;}
+  #nav .nv a{font-size:12.5px;}
+}
+@media (max-width:960px){
+  #nav{padding:14px 24px;}
+  #nav .nav-logo-target{width:165px;height:36px;}
+  #nav .nav-logo-target-icon{width:33px;height:33px;}
+  #nav .nav-logo-target-word{width:132px;height:22px;margin-left:-24px;}
+}
+@media (max-width:640px){#nav{padding:12px 18px;}}
+/* the centred menu would touch the logo: hide it. The landing page's footer has the same links; on a document page it must stay (it is the
+   only way to the other documents), so there it drops under the logo as one row that scrolls sideways if it is too long. */
+@media (max-width:1000px){
+  #nav .nv{display:none;}
+  #nav.nav-docs .nwrap{flex-wrap:wrap;row-gap:8px;}
+  #nav.nav-docs .nv{display:flex;position:static;transform:none;width:100%;gap:18px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+  #nav.nav-docs .nv::-webkit-scrollbar{display:none;}
+  #nav.nav-docs .nv a{flex:0 0 auto;font-size:13px;}
+}
+/* phones: tighter, so all six fit on a 390px screen; on a narrower screen the row scrolls and its right edge fades out (so a cut-off word looks intended) */
+@media (max-width:520px){
+  #nav.nav-docs .nv{gap:12px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);}
+  #nav.nav-docs .nv a{font-size:12.5px;}
+}
+@media (max-width:520px) and (min-width:380px){
+  #nav.nav-docs .nv{gap:10px;-webkit-mask-image:none;mask-image:none;}
+  #nav.nav-docs .nv a{font-size:12px;}
+}

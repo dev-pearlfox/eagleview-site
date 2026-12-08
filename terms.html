@@ -87,42 +87,6 @@
     line-height: 1.7;
   }
 
-  /* ── Header ── */
-  .site-header {
-    background: var(--navy);
-    padding: 0 2rem;
-  }
-  .header-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 0;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .brand-name {
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-  .brand-sub {
-    color: rgba(255,255,255,0.45);
-    font-size: 0.78rem;
-    margin-top: 1px;
-  }
-  .header-tag {
-    color: rgba(255,255,255,0.5);
-    font-size: 0.78rem;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 4px;
-    padding: 0.25rem 0.6rem;
-  }
 
   /* ── Hero banner ── */
   .hero {
@@ -431,21 +395,28 @@
   .doc-footer a { color: var(--teal); text-decoration: none; }
 </style>
   <script src="pf-counter.js" defer></script>
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="eagleview-nav.css?v=20261208b">
 </head>
 <body>
 
 <!-- Header -->
-<header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <div>
-        <div class="brand-name">Eagle View</div>
-        <div class="brand-sub">by PearlFox</div>
-      </div>
+<nav id="nav" class="nav-docs sc" aria-label="Eagle View">
+  <div class="nwrap">
+    <a href="/" class="nl nav-logo-target" aria-label="PearlFox">
+      <span class="nav-logo-target-icon"><img src="pearlfox-icon.png" alt="" class="nav-landing-img" width="28" height="28" decoding="async" fetchpriority="high"></span>
+      <span class="nav-logo-target-word"><img src="wordmark.webp" alt="" class="nav-landing-img" decoding="async" fetchpriority="high"></span>
+    </a>
+    <div class="nv">
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+      <a href="it-admin.html">For IT admins</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html" aria-current="page">Terms</a>
     </div>
-    <div class="header-tag">Legal Document</div>
   </div>
-</header>
+</nav>
 
 <!-- Hero -->
 <div class="hero">
