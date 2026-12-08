@@ -17,6 +17,7 @@
   --text:     #C8ECEA;
   --muted:    #3A7A75;
   --white:    #FFFFFF;
+  --tick:     #3DFF8B;   /* bright green for ticked items */
 }
 
 body {
@@ -99,6 +100,12 @@ body {
   align-items: center;
   gap: 16px;
 }
+.sp-back {
+  font-size: 13px; font-weight: 700; color: var(--teal2); text-decoration: none; white-space: nowrap;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card);
+  transition: all 0.2s;
+}
+.sp-back:hover, .sp-back:focus-visible { border-color: var(--teal); color: #fff; }
 .sp-label { font-size: 12px; color: var(--teal2); font-weight: 700; white-space: nowrap; }
 .sp-bar-bg { flex: 1; background: #0A1A1A; border-radius: 8px; height: 8px; overflow: hidden; }
 .sp-bar-fill {
@@ -252,28 +259,29 @@ body {
 .phase-body.open { display: block; }
 
 /* ── SUB SECTION LABEL ─────────────────────────────────── */
-.sub { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); padding: 16px 0 6px; }
+.sub { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); padding: 16px 0 6px; }
 
 /* ── CHECK ITEM ─────────────────────────────────────────── */
 .ci {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 9px 10px;
+  gap: 14px;
+  padding: 16px 16px;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 .ci:hover { background: rgba(0,155,141,0.06); }
-.ci.checked { opacity: 0.5; }
-.ci input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; accent-color: var(--teal); cursor: pointer; margin-top: 2px; }
+/* Ticked = bright green text. No strikethrough, no fading: the text must stay easy to read. */
+.ci.checked { background: rgba(61,255,139,0.06); }
+.ci input[type="checkbox"] { width: 26px; height: 26px; min-width: 26px; accent-color: #22C55E; cursor: pointer; margin-top: 1px; }
 .ci-text { flex: 1; }
-.ci-label { font-weight: 600; color: var(--white); font-size: 13px; line-height: 1.4; }
-.ci.checked .ci-label { text-decoration: line-through; color: var(--muted); }
-.ci-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.ci-label { font-weight: 600; color: var(--white); font-size: 19px; line-height: 1.45; }
+.ci-desc { font-size: 16px; color: #7FB9B3; margin-top: 4px; line-height: 1.55; }
+.ci.checked .ci-label, .ci.checked .ci-desc { color: var(--tick); }
 .ci-tag {
-  font-size: 10px;
+  font-size: 13px;
   padding: 2px 8px;
   border-radius: 4px;
   font-weight: 700;
@@ -318,6 +326,19 @@ body {
   .ph-title { font-size: 15px; }
   .phase-strip { padding: 20px 12px 0; }
   .ps-item { min-width: 70px; }
+  /* Narrow screens, bar: two rows. Row 1 = back link + count, row 2 = progress bar + buttons. */
+  .sticky-progress { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .sp-back { order: 1; flex: 1 1 calc(100% - 90px); text-align: center; }
+  .sp-count { order: 2; }
+  .sp-bar-bg { order: 3; flex: 1 1 80px; }
+  .sp-actions { order: 4; }
+  .sp-label { display: none; }
+  /* Narrow screens, checklist: give the text the width. The tag drops under the text. */
+  .main { padding: 20px 10px; }
+  .phase-body { padding: 0 8px 16px; }
+  .ci { padding: 14px 8px; gap: 10px; flex-wrap: wrap; }
+  .ci-text { flex: 1 1 calc(100% - 40px); min-width: 0; }
+  .ci-tag { margin-left: 36px; }
 }
 @media print {
   .sticky-progress, .sp-actions { display: none; }
@@ -344,6 +365,7 @@ body {
 
 <!-- ─── STICKY PROGRESS ──────────────────────────────────────── -->
 <div class="sticky-progress">
+  <a class="sp-back" href="index.html">← Back to dashboard</a>
   <div class="sp-label">🏢 Adoption</div>
   <div class="sp-bar-bg"><div class="sp-bar-fill" id="progressFill"></div></div>
   <div class="sp-count" id="progressCount">0 / 0</div>
@@ -385,15 +407,15 @@ body {
   </div>
   <div class="phase-body open" id="body-p1">
     <div class="sub">Personal Evaluation</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Download and install Eagle View on your own machine</div><div class="ci-desc">Use the latest DMG (Mac) or EXE (Windows) from the releases page — takes under 2 minutes</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Log in with your Outlook or Gmail account and verify data loads</div><div class="ci-desc">Confirm mail count, flagged items, and today's meetings all show correctly in the widget</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Use Eagle View daily for one full work week</div><div class="ci-desc">Only real daily use reveals the true value — note which features save the most time</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">List the top 3 time-saving moments it provided during the week</div><div class="ci-desc">Concrete examples ("I saw my 9am meeting from another app without switching") are your pitch to management</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Download and install Eagle View on your own machine</div><div class="ci-desc">Use the latest DMG (Mac) or EXE (Windows) from the releases page — takes under 2 minutes</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Log in with your Outlook or Gmail account and verify data loads</div><div class="ci-desc">Confirm mail count, flagged items, and today's meetings all show correctly in the widget</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Use Eagle View daily for one full work week</div><div class="ci-desc">Only real daily use reveals the true value — note which features save the most time</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">List the top 3 time-saving moments it provided during the week</div><div class="ci-desc">Concrete examples ("I saw my 9am meeting from another app without switching") are your pitch to management</div></div><span class="ci-tag tag-now">NOW</span></div>
     <div class="sub">Pilot Group Selection</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Identify 8–12 volunteer pilot users across 2–3 different teams</div><div class="ci-desc">Mix of roles: managers (meetings-heavy), developers (Jira users), and office staff (email-heavy)</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Brief pilot users with a 10-minute walkthrough of the main features</div><div class="ci-desc">Show: widget toggle, mail count, flagged mails, meeting countdown, settings customisation</div></div><span class="ci-tag tag-train">TRAIN</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set up a Slack/Teams channel for pilot user feedback</div><div class="ci-desc">Real-time feedback channel means you catch issues the same day they occur</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run 2-week pilot — collect structured feedback at the end</div><div class="ci-desc">Send a short survey (5 questions): ease of use, time saved, issues found, would recommend</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Identify 8–12 volunteer pilot users across 2–3 different teams</div><div class="ci-desc">Mix of roles: managers (meetings-heavy), developers (Jira users), and office staff (email-heavy)</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Brief pilot users with a 10-minute walkthrough of the main features</div><div class="ci-desc">Show: widget toggle, mail count, flagged mails, meeting countdown, settings customisation</div></div><span class="ci-tag tag-train">TRAIN</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set up a Slack/Teams channel for pilot user feedback</div><div class="ci-desc">Real-time feedback channel means you catch issues the same day they occur</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run 2-week pilot — collect structured feedback at the end</div><div class="ci-desc">Send a short survey (5 questions): ease of use, time saved, issues found, would recommend</div></div><span class="ci-tag tag-check">CHECK</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 1..."></textarea></div>
   </div>
 </div>
@@ -415,16 +437,16 @@ body {
   </div>
   <div class="phase-body" id="body-p2">
     <div class="sub">Authentication</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Register Eagle View in your company's Azure Active Directory</div><div class="ci-desc">IT admin registers the app under your tenant so work accounts (@yourcompany.com) can log in</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Grant Admin Consent for the required Microsoft Graph API permissions</div><div class="ci-desc">Permissions the shipped build requests: User.Read, Mail.ReadWrite, Calendars.Read (write-level mail access is used for mark as read, flag and delete). Microsoft Teams chats and photos ask for further permissions when used. See the permissions table in the privacy policy.</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm all 100 employees can log in with company SSO credentials</div><div class="ci-desc">Test with 5 accounts across different AD groups — confirm no login errors</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Register Eagle View in your company's Azure Active Directory</div><div class="ci-desc">IT admin registers the app under your tenant so work accounts (@yourcompany.com) can log in</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Grant Admin Consent for the required Microsoft Graph API permissions</div><div class="ci-desc">Permissions the shipped build requests: User.Read, Mail.ReadWrite, Calendars.Read (write-level mail access is used for mark as read, flag and delete). Microsoft Teams chats and photos ask for further permissions when used. See the permissions table in the privacy policy.</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm all 100 employees can log in with company SSO credentials</div><div class="ci-desc">Test with 5 accounts across different AD groups — confirm no login errors</div></div><span class="ci-tag tag-check">CHECK</span></div>
     <div class="sub">Security Review</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm data flow: your email, calendar and chat content goes from Microsoft to the app on the computer, not to PearlFox's servers</div><div class="ci-desc">The app on the computer reads content directly from Microsoft. PearlFox's servers hold only licensing records (email, device ID, country, payments, student and company records). A first test on 27 Oct 2026 (Microsoft sign-in only) saw one small request to PearlFox's servers and no mail, calendar or chat content going there.</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review what is stored locally on the employee's machine</div><div class="ci-desc">Saved on the computer: sign-in tokens (encrypted, key in the operating system's secure storage), settings, notes, reminder data, and a diagnostic log kept 5 days. Mail and chat content is held in memory only. See Local Storage and Security in the privacy policy.</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run npm audit on the app package — confirm no critical CVEs</div><div class="ci-desc">Share audit report with IT if required — shows due diligence on dependency security</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm data flow: your email, calendar and chat content goes from Microsoft to the app on the computer, not to PearlFox's servers</div><div class="ci-desc">The app on the computer reads content directly from Microsoft. PearlFox's servers hold only licensing records (email, device ID, country, payments, student and company records). A first test on 27 Oct 2026 (Microsoft sign-in only) saw one small request to PearlFox's servers and no mail, calendar or chat content going there.</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review what is stored locally on the employee's machine</div><div class="ci-desc">Saved on the computer: sign-in tokens (encrypted, key in the operating system's secure storage), settings, notes, reminder data, and a diagnostic log kept 5 days. Mail and chat content is held in memory only. See Local Storage and Security in the privacy policy.</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run npm audit on the app package — confirm no critical CVEs</div><div class="ci-desc">Share audit report with IT if required — shows due diligence on dependency security</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="sub">Deployment</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Test silent install on a Windows machine via Intune or manual EXE push</div><div class="ci-desc">For 100 people, silent deployment saves hours vs asking each employee to install manually</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Test Mac deployment via JAMF or manual DMG push</div><div class="ci-desc">Confirm the DMG installs to /Applications with no Gatekeeper errors for all macOS versions in use</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Test silent install on a Windows machine via Intune or manual EXE push</div><div class="ci-desc">For 100 people, silent deployment saves hours vs asking each employee to install manually</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Test Mac deployment via JAMF or manual DMG push</div><div class="ci-desc">Confirm the DMG installs to /Applications with no Gatekeeper errors for all macOS versions in use</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 2..."></textarea></div>
   </div>
 </div>
@@ -446,15 +468,15 @@ body {
   </div>
   <div class="phase-body" id="body-p3">
     <div class="sub">Visual Identity</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Choose a colour theme that aligns with your company brand</div><div class="ci-desc">Eagle View ships with 5 themes: Horizon, Ocean, Forest, Ember, Classic — pick the closest match</div></div><span class="ci-tag tag-config">CONFIG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm the app's default theme is set in the rollout package</div><div class="ci-desc">Set the localStorage default so all employees see the chosen theme on first launch</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Choose a colour theme that aligns with your company brand</div><div class="ci-desc">Eagle View ships with 5 themes: Horizon, Ocean, Forest, Ember, Classic — pick the closest match</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm the app's default theme is set in the rollout package</div><div class="ci-desc">Set the localStorage default so all employees see the chosen theme on first launch</div></div><span class="ci-tag tag-config">CONFIG</span></div>
     <div class="sub">Row Configuration</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decide which rows are relevant to your company and hide the rest</div><div class="ci-desc">Example: a 100-person tech company may want Jira + Mails + Meetings but hide Peakon or Timesheet</div></div><span class="ci-tag tag-config">CONFIG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set the default row order that makes sense for your team's workflow</div><div class="ci-desc">Most-used rows at the top: typically Mails → Meetings → Jira for most tech teams</div></div><span class="ci-tag tag-config">CONFIG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set sensible refresh intervals for each live row</div><div class="ci-desc">Mails: 1m, Meetings: 5m, Jira: 10m — avoid very short intervals that hit API rate limits</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Decide which rows are relevant to your company and hide the rest</div><div class="ci-desc">Example: a 100-person tech company may want Jira + Mails + Meetings but hide Peakon or Timesheet</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set the default row order that makes sense for your team's workflow</div><div class="ci-desc">Most-used rows at the top: typically Mails → Meetings → Jira for most tech teams</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set sensible refresh intervals for each live row</div><div class="ci-desc">Mails: 1m, Meetings: 5m, Jira: 10m — avoid very short intervals that hit API rate limits</div></div><span class="ci-tag tag-config">CONFIG</span></div>
     <div class="sub">World Clock</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set the two world clock timezones to your company's most-used locations</div><div class="ci-desc">For example: HQ timezone + main overseas office timezone — saves everyone from Googling "what time is it in Munich?"</div></div><span class="ci-tag tag-config">CONFIG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Document the recommended default settings in an internal wiki page</div><div class="ci-desc">New joiners should be able to configure Eagle View in under 5 minutes by reading one page</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Set the two world clock timezones to your company's most-used locations</div><div class="ci-desc">For example: HQ timezone + main overseas office timezone — saves everyone from Googling "what time is it in Munich?"</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Document the recommended default settings in an internal wiki page</div><div class="ci-desc">New joiners should be able to configure Eagle View in under 5 minutes by reading one page</div></div><span class="ci-tag tag-config">CONFIG</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 3..."></textarea></div>
   </div>
 </div>
@@ -476,17 +498,17 @@ body {
   </div>
   <div class="phase-body" id="body-p4">
     <div class="sub">Pre-Launch</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a company announcement email 3 days before launch</div><div class="ci-desc">"Eagle View is coming to your desktop on [date] — here's what it does and why you'll love it"</div></div><span class="ci-tag tag-now">NOW</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Prepare a 1-page "Getting Started" PDF or wiki page</div><div class="ci-desc">Cover: what it is, how to open it (⌘+E), how to log in, how to customise. No longer than one page</div></div><span class="ci-tag tag-train">TRAIN</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT pushes the installer to all Windows machines via Intune/SCCM</div><div class="ci-desc">Silent install flag ensures no popups or confirmations required on employee machines</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Mac users receive a link to download the DMG or are notified via JAMF</div><div class="ci-desc">If JAMF is not available, a Slack message with the direct download link works for a 100-person company</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a company announcement email 3 days before launch</div><div class="ci-desc">"Eagle View is coming to your desktop on [date] — here's what it does and why you'll love it"</div></div><span class="ci-tag tag-now">NOW</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Prepare a 1-page "Getting Started" PDF or wiki page</div><div class="ci-desc">Cover: what it is, how to open it (⌘+E), how to log in, how to customise. No longer than one page</div></div><span class="ci-tag tag-train">TRAIN</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">IT pushes the installer to all Windows machines via Intune/SCCM</div><div class="ci-desc">Silent install flag ensures no popups or confirmations required on employee machines</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Mac users receive a link to download the DMG or are notified via JAMF</div><div class="ci-desc">If JAMF is not available, a Slack message with the direct download link works for a 100-person company</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="sub">Launch Day</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a 20-minute all-hands demo call on launch day</div><div class="ci-desc">Live demo: show the widget opening, mail count, meeting countdown joining — takes 5 minutes, answers 90% of questions</div></div><span class="ci-tag tag-train">TRAIN</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Designate one "Eagle View champion" per team (3–5 people total)</div><div class="ci-desc">Champions are the first port of call for questions — reduces IT helpdesk load immediately</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a 20-minute all-hands demo call on launch day</div><div class="ci-desc">Live demo: show the widget opening, mail count, meeting countdown joining — takes 5 minutes, answers 90% of questions</div></div><span class="ci-tag tag-train">TRAIN</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Designate one "Eagle View champion" per team (3–5 people total)</div><div class="ci-desc">Champions are the first port of call for questions — reduces IT helpdesk load immediately</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
     <div class="sub">Post-Launch</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Collect adoption metrics at end of week 1 (how many employees activated?)</div><div class="ci-desc">Target: 70%+ employees logged in and using it within the first week — follow up with those who haven't</div></div><span class="ci-tag tag-check">CHECK</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Fix any login or display issues raised in the first 48 hours</div><div class="ci-desc">The first 48 hours are critical — unresolved issues in week 1 cause permanent abandonment</div></div><span class="ci-tag tag-it">IT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a "Tips & Tricks" email in week 2 to drive deeper engagement</div><div class="ci-desc">Highlight: ⌘+E shortcut, drag-to-reorder rows, pin/lock feature, Notes section with reminders</div></div><span class="ci-tag tag-train">TRAIN</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Collect adoption metrics at end of week 1 (how many employees activated?)</div><div class="ci-desc">Target: 70%+ employees logged in and using it within the first week — follow up with those who haven't</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Fix any login or display issues raised in the first 48 hours</div><div class="ci-desc">The first 48 hours are critical — unresolved issues in week 1 cause permanent abandonment</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a "Tips & Tricks" email in week 2 to drive deeper engagement</div><div class="ci-desc">Highlight: ⌘+E shortcut, drag-to-reorder rows, pin/lock feature, Notes section with reminders</div></div><span class="ci-tag tag-train">TRAIN</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 4..."></textarea></div>
   </div>
 </div>
@@ -508,15 +530,15 @@ body {
   </div>
   <div class="phase-body" id="body-p5">
     <div class="sub">Ticketing & DevOps</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Jira row and connect it to your company's Jira project</div><div class="ci-desc">Dev and PM teams see their assigned issues without switching to Jira — saves 15+ context switches a day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Incidents row if your team uses ServiceNow or a similar IT ticketing system</div><div class="ci-desc">Support and IT ops teams see open incidents at a glance — no need to keep ServiceNow open all day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Jira row and connect it to your company's Jira project</div><div class="ci-desc">Dev and PM teams see their assigned issues without switching to Jira — saves 15+ context switches a day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Incidents row if your team uses ServiceNow or a similar IT ticketing system</div><div class="ci-desc">Support and IT ops teams see open incidents at a glance — no need to keep ServiceNow open all day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
     <div class="sub">Communication</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">If your company uses Gmail, ensure all employees can authenticate with the Gmail option</div><div class="ci-desc">Test Gmail login for all @yourcompany.com Google Workspace accounts — confirm calendar events load</div></div><span class="ci-tag tag-check">CHECK</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm Microsoft Teams meeting links appear in the meeting countdown "Join" button</div><div class="ci-desc">All calendar events with a Teams link should show a clickable Join button — test with 5 real meetings</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">If your company uses Gmail, ensure all employees can authenticate with the Gmail option</div><div class="ci-desc">Test Gmail login for all @yourcompany.com Google Workspace accounts — confirm calendar events load</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Confirm Microsoft Teams meeting links appear in the meeting countdown "Join" button</div><div class="ci-desc">All calendar events with a Teams link should show a clickable Join button — test with 5 real meetings</div></div><span class="ci-tag tag-check">CHECK</span></div>
     <div class="sub">Learning & HR</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Learn4U row if your company uses a similar e-learning platform</div><div class="ci-desc">Compliance training deadlines are easy to miss — a persistent visible reminder in the widget prevents this</div></div><span class="ci-tag tag-integ">INTEG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Timesheet row if your team tracks time in a work management tool</div><div class="ci-desc">Pending timesheet days badge keeps employees from forgetting to submit — reduces payroll queries</div></div><span class="ci-tag tag-integ">INTEG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Peakon row (or equivalent engagement survey tool) to prompt survey completion</div><div class="ci-desc">Engagement survey response rates improve when the prompt is visible on the desktop every day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Learn4U row if your company uses a similar e-learning platform</div><div class="ci-desc">Compliance training deadlines are easy to miss — a persistent visible reminder in the widget prevents this</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Timesheet row if your team tracks time in a work management tool</div><div class="ci-desc">Pending timesheet days badge keeps employees from forgetting to submit — reduces payroll queries</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Enable the Peakon row (or equivalent engagement survey tool) to prompt survey completion</div><div class="ci-desc">Engagement survey response rates improve when the prompt is visible on the desktop every day</div></div><span class="ci-tag tag-integ">INTEG</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 5..."></textarea></div>
   </div>
 </div>
@@ -538,14 +560,14 @@ body {
   </div>
   <div class="phase-body" id="body-p6">
     <div class="sub">30-Day Review</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a 5-question satisfaction survey to all employees at the 30-day mark</div><div class="ci-desc">Questions: overall rating, most-used feature, biggest frustration, missing feature, would recommend</div></div><span class="ci-tag tag-check">CHECK</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Check actual adoption rate — target is 80%+ of employees using it weekly</div><div class="ci-desc">If below 60%, run a targeted re-engagement session for non-adopters to understand their blockers</div></div><span class="ci-tag tag-check">CHECK</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review the Eagle View log file for any recurring errors or crashes</div><div class="ci-desc">Open the log viewer (Settings → magnifier icon) — look for repeated ERROR entries across reports</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Send a 5-question satisfaction survey to all employees at the 30-day mark</div><div class="ci-desc">Questions: overall rating, most-used feature, biggest frustration, missing feature, would recommend</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Check actual adoption rate — target is 80%+ of employees using it weekly</div><div class="ci-desc">If below 60%, run a targeted re-engagement session for non-adopters to understand their blockers</div></div><span class="ci-tag tag-check">CHECK</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review the Eagle View log file for any recurring errors or crashes</div><div class="ci-desc">Open the log viewer (Settings → magnifier icon) — look for repeated ERROR entries across reports</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="sub">Improvements</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Adjust row order, visibility, and refresh intervals based on feedback</div><div class="ci-desc">If most people say meetings is the most used row, move it to position 1</div></div><span class="ci-tag tag-config">CONFIG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the top 3 feature requests with the Eagle View team or GitHub issues</div><div class="ci-desc">Filed issues get addressed faster — be the company that shapes the product roadmap</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Update the internal "Getting Started" wiki page based on common questions</div><div class="ci-desc">If 10 people asked the same question, add the answer — the wiki reduces repeat support queries</div></div><span class="ci-tag tag-train">TRAIN</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Upgrade Eagle View to the latest version and test before pushing company-wide</div><div class="ci-desc">Always test on 2–3 machines in your environment before pushing a new version to all 100 employees</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Adjust row order, visibility, and refresh intervals based on feedback</div><div class="ci-desc">If most people say meetings is the most used row, move it to position 1</div></div><span class="ci-tag tag-config">CONFIG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Share the top 3 feature requests with the Eagle View team or GitHub issues</div><div class="ci-desc">Filed issues get addressed faster — be the company that shapes the product roadmap</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Update the internal "Getting Started" wiki page based on common questions</div><div class="ci-desc">If 10 people asked the same question, add the answer — the wiki reduces repeat support queries</div></div><span class="ci-tag tag-train">TRAIN</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Upgrade Eagle View to the latest version and test before pushing company-wide</div><div class="ci-desc">Always test on 2–3 machines in your environment before pushing a new version to all 100 employees</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 6..."></textarea></div>
   </div>
 </div>
@@ -567,13 +589,13 @@ body {
   </div>
   <div class="phase-body" id="body-p7">
     <div class="sub">Long-Term Habits</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Add Eagle View to new-joiner onboarding — it installs on day one</div><div class="ci-desc">Include in the IT onboarding checklist so every new hire gets it without asking</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a quarterly "Eagle View tip of the month" internal post</div><div class="ci-desc">Highlight a feature many people haven't tried — e.g. Notes reminders, drag-to-reorder, world clock</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review and apply Eagle View version updates every quarter</div><div class="ci-desc">Stay on a recent version — each update brings bug fixes and new features that improve the experience</div></div><span class="ci-tag tag-it">IT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Add Eagle View to new-joiner onboarding — it installs on day one</div><div class="ci-desc">Include in the IT onboarding checklist so every new hire gets it without asking</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Run a quarterly "Eagle View tip of the month" internal post</div><div class="ci-desc">Highlight a feature many people haven't tried — e.g. Notes reminders, drag-to-reorder, world clock</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Review and apply Eagle View version updates every quarter</div><div class="ci-desc">Stay on a recent version — each update brings bug fixes and new features that improve the experience</div></div><span class="ci-tag tag-it">IT</span></div>
     <div class="sub">Future Expansion</div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Evaluate new integrations added in future Eagle View releases</div><div class="ci-desc">Upcoming integrations (GitHub, Slack, ServiceNow Live) may be directly relevant as the company grows</div></div><span class="ci-tag tag-integ">INTEG</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Consider upgrading to the Pro/Team tier for cloud-synced settings when scaling</div><div class="ci-desc">Cloud sync means new devices, new hires, and remote workers all get the same experience automatically</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
-    <div class="ci" onclick="tc(this)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Write a short internal case study: "How Eagle View saved us X minutes per day"</div><div class="ci-desc">A concrete case study with real numbers is the best evidence for renewing or expanding the tool</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Evaluate new integrations added in future Eagle View releases</div><div class="ci-desc">Upcoming integrations (GitHub, Slack, ServiceNow Live) may be directly relevant as the company grows</div></div><span class="ci-tag tag-integ">INTEG</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Consider upgrading to the Pro/Team tier for cloud-synced settings when scaling</div><div class="ci-desc">Cloud sync means new devices, new hires, and remote workers all get the same experience automatically</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
+    <div class="ci" onclick="tc(this,event)"><input type="checkbox"><div class="ci-text"><div class="ci-label">Write a short internal case study: "How Eagle View saved us X minutes per day"</div><div class="ci-desc">A concrete case study with real numbers is the best evidence for renewing or expanding the tool</div></div><span class="ci-tag tag-adopt">ADOPT</span></div>
     <div class="notes-wrap"><div class="notes-label">Notes</div><textarea class="notes-area" placeholder="Notes for Phase 7..."></textarea></div>
   </div>
 </div>
@@ -603,9 +625,11 @@ function scrollTo(id) {
   document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function tc(el) {
+function tc(el, ev) {
   const cb = el.querySelector('input[type="checkbox"]');
-  cb.checked = !cb.checked;
+  // A click on the box itself has already flipped it natively. Flipping again here undid it,
+  // so the box looked dead. Only flip for clicks on the rest of the row.
+  if (!(ev && ev.target === cb)) cb.checked = !cb.checked;
   el.classList.toggle('checked', cb.checked);
   updateProgress();
   save();
