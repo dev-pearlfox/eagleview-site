@@ -55,10 +55,12 @@
      styles live in one file so both home + payment pages stay in sync. -->
 <link rel="stylesheet" href="eagleview-shared.css"/>
 <link rel="stylesheet" href="eagleview-nav.css?v=20261208b"/>
-<link rel="stylesheet" href="index.css?v=20261208e"/>
-<link rel="stylesheet" href="index-snap.css?v=20261208p"/>
+<link rel="stylesheet" href="index.css?v=20261208h"/>
+<link rel="stylesheet" href="index-snap.css?v=20261208w"/>
+<link rel="stylesheet" href="panel-intro.css?v=20261208a"/>
+  <script src="panel-intro.js?v=20261208a"></script>
   <script src="pf-counter.js" defer></script>
-  <script src="snap-glide.js?v=20261208h" defer></script>
+  <script src="snap-glide.js?v=20261208j" defer></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -117,7 +119,11 @@
              rest of the page. All the hand-coded row/notification/clock/footer
              mockup markup that used to live here was replaced by this single
              image — one source of truth, no drift between mockup and app. -->
-        <img src="app-screenshot.webp?v=20261205b" alt="Eagle View sidebar screenshot showing Mails, Meetings, To Do, and more" width="444" height="1228" style="display:block;width:100%;height:auto;" decoding="async" fetchpriority="high">
+        <!-- .asb-slide carries the picture and the whole-panel shine together, so panel-intro.js can slide them out as one (see panel-intro.css) -->
+        <div class="asb-slide">
+          <img src="app-screenshot.webp?v=20261205b" alt="Eagle View sidebar screenshot showing Mails, Meetings, To Do, and more" width="444" height="1228" style="display:block;width:100%;height:auto;" decoding="async" fetchpriority="high">
+          <span class="asb-shine" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -132,9 +138,9 @@
       <div class="fcard rv"><div class="fico" style="background:linear-gradient(135deg,rgba(21,101,192,.15),rgba(13,71,161,.1));border:1px solid rgba(21,101,192,.25)">📧</div><h3>Unified Mail</h3><p>Connects to both Outlook and Gmail. See unread count, today's mails, and flagged items — all from one place.</p><span class="ftag g">Outlook + Gmail</span></div>
       <div class="fcard rv2"><div class="fico" style="background:linear-gradient(135deg,rgba(229,57,53,.15),rgba(183,28,28,.1));border:1px solid rgba(229,57,53,.25)">📅</div><h3>Live Meetings</h3><p>See today's calendar events with real-time countdown. One-click join for Teams and Google Meet calls.</p><span class="ftag o">● Live countdown</span></div>
       <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(0,82,204,.15),rgba(0,52,154,.1));border:1px solid rgba(0,82,204,.25)">⚡</div><h3>Jira Issues</h3><p>Track assigned Jira tickets with status pills. Update status transitions directly from the widget — no browser needed.</p><span class="ftag">Status transitions</span></div>
-      <div class="fcard rv"><div class="fico" style="background:linear-gradient(135deg,rgba(232,119,34,.15),rgba(122,50,0,.1));border:1px solid rgba(232,119,34,.25)">📝</div><h3>Smart Notes</h3><p>Inline notepad with drag reorder, reminder bells, and checkbox completion. Your to-do list is always visible.</p><span class="ftag o">With reminders</span></div>
+      <div class="fcard rv" data-page-break><div class="fico" style="background:linear-gradient(135deg,rgba(232,119,34,.15),rgba(122,50,0,.1));border:1px solid rgba(232,119,34,.25)">📝</div><h3>Smart Notes</h3><p>Inline notepad with drag reorder, reminder bells, and checkbox completion. Your to-do list is always visible.</p><span class="ftag o">With reminders</span></div>
       <div class="fcard rv2"><div class="fico" style="background:linear-gradient(135deg,rgba(0,155,141,.15),rgba(0,75,68,.1));border:1px solid rgba(0,155,141,.25)">🌍</div><h3>World Clock</h3><p>Track two timezones simultaneously. Choose from 26 cities. Auto-updates every second from your system clock.</p><span class="ftag g">26 timezones</span></div>
-      <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(108,99,255,.15),rgba(59,47,160,.1));border:1px solid rgba(108,99,255,.25)">⚙️</div><h3>Full Customisation</h3><p>Drag to reorder rows, hide what you don't need, set refresh intervals, resize the window — completely your way.</p><span class="ftag">5 themes</span></div>
+      <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(224,30,90,.15),rgba(74,21,75,.18));border:1px solid rgba(224,30,90,.25)">&#128172;</div><h3>Slack Messages</h3><p>See your unread Slack conversations and who they are from, right in the sidebar. Sign in once and stay in the loop without opening another window.</p><span class="ftag">UNREAD COUNT</span></div>
     </div>
   </div>
 </section>
@@ -390,7 +396,8 @@
       setTimeout(() => e.target.classList.add('in'), delay);
       rvObs.unobserve(e.target);
     });
-  }, { threshold: .1, rootMargin: '0px 0px -80px 0px' });
+  // On phones every screen is a snap stop and nothing scrolls a card up from the bottom edge, so the 80px dead zone would leave a card there invisible forever.
+  }, { threshold: .1, rootMargin: window.matchMedia('(max-width: 720px)').matches ? '0px' : '0px 0px -80px 0px' });
   document.querySelectorAll('.rv,.rv2,.rv3').forEach(el => rvObs.observe(el));
 
   const cntObs = new IntersectionObserver((entries) => {

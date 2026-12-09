@@ -73,15 +73,16 @@ h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
   .ht .hbadge,.ht .hlogo{justify-self:start;}
 
   /* screen 2: the panel is centred under the nav, its height known from its width (the screenshot is 444x1228), so the chips can be placed against it with plain maths. --pw never lets the chips (about 110px wide, 22px tucked behind the panel edge) run off a narrow screen, nor the panel run taller than the screen. */
-  .hm{--pw:min(196px,calc(100vw - 196px),calc((100dvh - var(--nav-h) - 56px) * 444 / 1228));--ph:calc(var(--pw) * 1228 / 444);--pt:calc(var(--nav-h) + (100dvh - var(--nav-h) - var(--ph)) / 2);display:block;position:relative;left:0;flex:none;width:100%;height:100vh;height:100dvh;animation:none;}
-  .hm .asb{position:absolute;left:50%;top:var(--pt);width:var(--pw);max-width:none;margin-left:calc(var(--pw) / -2);}
-  .hm .fc{display:block;padding:9px 12px;border-radius:10px;}
-  .hm .fcl{font-size:8px;margin-bottom:3px;letter-spacing:.8px;}
-  .hm .fcv{font-size:13px;}
-  .hm .fcs{font-size:9px;margin-top:2px;}
-  .hm .fc1{top:calc(var(--pt) + var(--ph) * .05);right:calc(50% + var(--pw) / 2 - 22px);left:auto;bottom:auto;}
-  .hm .fc2{top:calc(var(--pt) + var(--ph) * .36);left:calc(50% + var(--pw) / 2 - 22px);right:auto;bottom:auto;}
-  .hm .fc3{top:calc(var(--pt) + var(--ph) * .74);right:calc(50% + var(--pw) / 2 - 22px);left:auto;bottom:auto;}
+  .hm{--cw:clamp(80px,25vw,104px);--gap:6px;--pw:min(196px,calc((100vw - 2 * (var(--cw) + var(--gap) + 8px)) / .934),calc((100dvh - var(--nav-h) - 56px) * 444 / 1228));--ph:calc(var(--pw) * 1228 / 444);--pt:calc(var(--nav-h) + (100dvh - var(--nav-h) - var(--ph)) / 2);display:block;position:relative;left:0;flex:none;width:100%;height:100vh;height:100dvh;animation:none;}
+  .hm .asb{position:absolute;left:50%;top:var(--pt);width:var(--pw);max-width:none;margin-left:calc(var(--pw) * -.533);}
+  /* 2026-12-08 (owner: "i want the three floating boxes aside the panel"): the chips no longer sit on top of the panel (the right one used to cover the green status dots). The real panel is the picture minus its 6.6% see-through strip on the left, so it spans 50% +/- .467 * --pw. Every chip is --cw wide and stands one --gap outside that edge: fc1 and fc3 on the left, fc2 on the right. --pw is whatever width is left over after the two chip columns, so nothing overlaps at any phone width. */
+  .hm .fc{display:block;box-sizing:border-box;width:var(--cw);padding:8px 9px;border-radius:10px;white-space:nowrap;}
+  .hm .fcl{font-size:clamp(7px,2vw,8px);margin-bottom:3px;letter-spacing:.6px;}
+  .hm .fcv{font-size:clamp(10px,3.1vw,13px);}
+  .hm .fcs{font-size:clamp(8px,2.3vw,9px);margin-top:2px;}
+  .hm .fc1{top:calc(var(--pt) + var(--ph) * .05);right:calc(50% + var(--pw) * .467 + var(--gap));left:auto;bottom:auto;}
+  .hm .fc2{top:calc(var(--pt) + var(--ph) * .36);left:calc(50% + var(--pw) * .467 + var(--gap));right:auto;bottom:auto;}
+  .hm .fc3{top:calc(var(--pt) + var(--ph) * .74);right:calc(50% + var(--pw) * .467 + var(--gap));left:auto;bottom:auto;}
   .hbadge{margin-bottom:14px;padding:6px 14px;font-size:10px;letter-spacing:1.5px;}
   .hlogo{width:46px;height:46px;margin-bottom:10px;}
   h1.hh{font-size:clamp(36px,11vw,50px);letter-spacing:-1.8px;margin-bottom:14px;}
@@ -99,13 +100,20 @@ h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
   .so#features .sh2 br{display:inline;}
   .sp{font-size:14px;line-height:1.5;}
 
-  /* features: compact cards, icon beside the title */
-  .fg{gap:10px;}
-  .fcard{padding:14px 16px;column-gap:12px;}
-  .fico{width:36px;height:36px;font-size:19px;}
-  .fcard h3{font-size:16px;}
-  .fcard p{font-size:13px;line-height:1.5;margin-top:8px;}
-  .ftag{margin-top:8px;padding:3px 10px;}
+  /* features: ONE screen on a phone (owner, 2026-12-08: "make it one section as in one scroll, only for mobile"). Six full cards cannot fit one
+     phone screen, so each is a compact row: icon, title, and the tag chip on the right; the long description is hidden on phones only.
+     Sizes grow with the screen height so a tall phone is filled, not left empty. If a very small phone still cannot fit all six, the section
+     falls back to two screens of three (data-page-break on the 4th card, see snap-glide.js). */
+  .fg{gap:clamp(7px,1.3vh,14px);}
+  .fcard{padding:clamp(8px,1.5vh,16px) 14px;column-gap:12px;grid-template-columns:auto 1fr auto;}
+  .fcard > .ftag{grid-column:3;grid-row:1;margin-top:0;justify-self:end;padding:2px 9px;font-size:9.5px;}
+  .fcard > p{display:none;}
+  .fico{width:clamp(32px,4.8vh,44px);height:clamp(32px,4.8vh,44px);font-size:clamp(17px,2.6vh,23px);border-radius:12px;}
+  .fcard h3{font-size:clamp(15px,2.1vh,17px);}
+  .fcard h3{white-space:nowrap;}
+  @media (max-width:380px){.fcard > .ftag{padding:2px 7px;font-size:9px;letter-spacing:.4px;}.fcard{column-gap:10px;}}
+  .so#features .sh2{margin-bottom:8px;}
+  .so#features .shd{margin-bottom:clamp(10px,1.8vh,18px);}
 
   /* how it works: a number on the left, the words on the right */
   .steps{grid-template-columns:1fr;gap:14px;}

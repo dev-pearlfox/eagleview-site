@@ -1,0 +1,33 @@
+/* Panel intro on the landing page (owner, 2026-12-08: "on pearlfox webpage on product 1 section we have panel with shining and floating everything, bring the same thing on this", chose "auto intro, no click").
+   The same sequence as Product 1 on pearlfox.io (shared.css, .ap-click-ready), minus the click: when the panel comes into view panel-intro.js
+     1. slides the panel out from behind its own right edge (.8s, cubic-bezier(.22,1,.36,1)),
+     2. sweeps one light beam across the whole panel, starting with the slide (1s, the app's cream-to-white beam),
+     3. brings the three floating boxes in one after another (28px lower and 8px blurred -> in, .9s, 0.1s / .35s / .6s apart),
+     4. then hands over to the normal floating and the looping header shine.
+   Everything here is gated by html.ev-intro, which the script adds only when it can run and reduced motion is off, and removes when it is done: without it
+   (no JS, reduced motion) the panel is simply shown, and once it is removed the page is exactly the normal page. */
+
+/* the whole-panel shine: hidden unless the intro runs */
+.asb-slide{position:relative;}
+.asb-shine{display:none;position:absolute;left:6.6%;right:0;top:0;bottom:0;z-index:2;overflow:hidden;border-radius:5.3% / 1.79%;pointer-events:none;}
+.asb-shine::after{content:'';position:absolute;top:-20%;left:130%;width:35%;height:140%;transform:skewX(-18deg);background:linear-gradient(to right,transparent 0%,rgba(255,245,180,.35) 35%,rgba(255,255,255,.75) 50%,rgba(255,245,180,.35) 65%,transparent 100%);}
+/* compositor-only sweep (as on pearlfox.io): left 130% -> -55% of the panel = 185 / 35 = 528.571% of the beam's own width */
+@keyframes evShineSweep{0%{translate:0 0;}100%{translate:-528.571% 0;}}
+html.ev-intro .asb-shine{display:block;opacity:0;}
+html.ev-intro .asb-shine.ev-shining{opacity:1;}
+html.ev-intro .asb-shine.ev-shining::after{animation:evShineSweep 1s ease-in-out forwards;}
+
+/* 1. tucked behind the right edge (416 of 444 px: only the little toggle tab shows, clipped by .asb), then out */
+html.ev-intro .asb-slide{translate:calc(416 / 444 * 100%) 0;}
+html.ev-intro .hm.ev-in .asb-slide{translate:0 0;transition:translate .8s cubic-bezier(.22,1,.36,1);}
+/* the thin orange frame and the header shine join in once the slide is done */
+html.ev-intro .asb::after{transition:opacity .4s ease;}
+html.ev-intro .hm:not(.ev-settled) .asb::after{opacity:0;}
+html.ev-intro .asb::before{display:none;}
+
+/* 3. the three boxes: wait, then arrive one after another */
+html.ev-intro .hm .fc{opacity:0;translate:0 28px;filter:blur(8px);transition:opacity .3s ease,translate .3s ease,filter .3s ease;}
+html.ev-intro .hm.ev-chips .fc{opacity:1;translate:0 0;filter:blur(0);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),filter .9s cubic-bezier(.2,.8,.2,1) var(--d,0s);}
+.hm .fc1{--d:.1s;}
+.hm .fc2{--d:.35s;}
+.hm .fc3{--d:.6s;}

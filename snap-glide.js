@@ -76,7 +76,9 @@
       var page = 0;
       els.forEach(function (el) {
         var t = layoutTop(el), b = t + el.offsetHeight, pageTop = top + page * vh;
-        if (b > pageTop + vh - PAGE_FOOT && t > pageTop + nav + PAGE_PAD + 6) {   // does not fit whole, and is not already the first of its screen
+        var notFirst = t > pageTop + nav + PAGE_PAD + 6;         // not already the first of its screen
+        // data-page-break (features: the 4th card) = always starts a new screen, so the six cards are 3 + 3 on every phone, not 4 + 2 on a tall one
+        if (notFirst && (el.hasAttribute('data-page-break') || b > pageTop + vh - PAGE_FOOT)) {   // forced, or does not fit whole
           page++;
           el.style.marginTop = Math.round(top + page * vh + nav + PAGE_PAD - t) + 'px';
           el.setAttribute('data-pushed', '');
@@ -95,6 +97,7 @@
   // measurement would still be animating when it is read, and the push came out as ~0.
   var paginate = function () {
     var root = document.documentElement;
+    if (!phoneNow()) { paginateNow(); return; }          // nothing is cut off phones: leave transitions alone (the panel intro on the landing page may be mid-slide)
     root.classList.add('ev-paging');
     try { paginateNow(); } finally { void root.offsetHeight; root.classList.remove('ev-paging'); }
   };
