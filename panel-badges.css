@@ -1,0 +1,10 @@
+/* Row badges on the landing-page panel: the same pills as Product 1 on pearlfox.io (shared.css .ap-badge). The panel picture (444 x 1228) already has
+   the To Do "5"; these sit over the green dots of the other rows. Everything is in picture units, so the badges stay glued to their rows at any panel
+   size (desktop, tablet, the small phone panel): left/top are fractions of the picture, the text size is 5.676% of its width (container query). */
+.asb-badges{position:absolute;inset:0;container-type:inline-size;pointer-events:none;}
+.asb-badge{position:absolute;box-sizing:border-box;left:calc(376 / 444 * 100%);top:calc((var(--y) - 18.5) / 1228 * 100%);min-width:2em;height:1.4286em;padding:0 .692em;
+  font-size:5.676cqw;font-weight:700;line-height:1.4286em;text-align:center;color:#fff;border-radius:99px;
+  background:linear-gradient(180deg,#46998a 0%,#33796f 55%,#27605a 100%);box-shadow:inset 0 .077em 0 rgba(255,255,255,.15),inset 0 -.077em 0 rgba(0,0,0,.25);}
+/* the app's badge vibrate: one badge at a time, now and then (panel-badges.js) */
+@keyframes evBadgeVibrate{0%,100%{transform:translateX(0) scale(1);}15%{transform:translateX(-3px) scale(1.08);}30%{transform:translateX(3px) scale(1.08);}45%{transform:translateX(-2px) scale(1.05);}60%{transform:translateX(2px) scale(1.05);}75%{transform:translateX(-1px) scale(1.02);}90%{transform:translateX(1px) scale(1.02);}}
+@media (prefers-reduced-motion:no-preference){.asb-badge.ev-shake{animation:evBadgeVibrate .55s ease-in-out 2;}}

@@ -54,11 +54,14 @@
 <!-- Shared design tokens, keyframes, nav lockup, panel effects, and chip
      styles live in one file so both home + payment pages stay in sync. -->
 <link rel="stylesheet" href="eagleview-shared.css"/>
-<link rel="stylesheet" href="eagleview-nav.css?v=20261208b"/>
+<link rel="stylesheet" href="eagleview-nav.css?v=20261208d"/>
+<script src="nav-menu.js?v=20261208a"></script>
 <link rel="stylesheet" href="index.css?v=20261208h"/>
 <link rel="stylesheet" href="index-snap.css?v=20261208w"/>
 <link rel="stylesheet" href="panel-intro.css?v=20261208a"/>
+<link rel="stylesheet" href="panel-badges.css?v=20261208a"/>
   <script src="panel-intro.js?v=20261208a"></script>
+  <script src="panel-badges.js?v=20261208a" defer></script>
   <script src="pf-counter.js" defer></script>
   <script src="snap-glide.js?v=20261208j" defer></script>
 </head>
@@ -94,7 +97,7 @@
   <div class="hi">
     <div class="ht">
       <div class="hbadge"><span class="bdot"></span>Now available — macOS &amp; Windows</div>
-      <img class="hlogo" src="web-app-manifest-192x192.png" alt="Eagle View logo" width="72" height="72" decoding="async" fetchpriority="high">
+      <img class="hlogo" src="web-app-manifest-192x192.png" srcset="web-app-manifest-192x192.png 192w, web-app-manifest-512x512.png 512w" sizes="(max-width: 720px) 112px, 72px" alt="Eagle View logo" width="72" height="72" decoding="async" fetchpriority="high">
       <h1 class="hh"><span class="l1">Eagle View</span><span class="l2">always in view</span></h1>
       <p class="hsub"><span id="tw"></span><span class="cur"></span></p>
       <div class="hbtns">
@@ -122,6 +125,8 @@
         <!-- .asb-slide carries the picture and the whole-panel shine together, so panel-intro.js can slide them out as one (see panel-intro.css) -->
         <div class="asb-slide">
           <img src="app-screenshot.webp?v=20261205b" alt="Eagle View sidebar screenshot showing Mails, Meetings, To Do, and more" width="444" height="1228" style="display:block;width:100%;height:auto;" decoding="async" fetchpriority="high">
+          <!-- Row badges (owner, 2026-12-08: "add batch number like 5 for todo, for other row", reference pearlfox.io Product 1). The picture already has the To Do 5; these cover the green dots on the other rows. --y is the row centre in the 444 x 1228 picture. -->
+          <div class="asb-badges" aria-hidden="true"><span class="asb-badge" style="--y:109">8</span><span class="asb-badge" style="--y:191">3</span><span class="asb-badge" style="--y:353">2</span><span class="asb-badge" style="--y:437">7</span><span class="asb-badge" style="--y:519">4</span><span class="asb-badge" style="--y:599">9</span><span class="asb-badge" style="--y:679">6</span></div>
           <span class="asb-shine" aria-hidden="true"></span>
         </div>
       </div>
@@ -140,7 +145,7 @@
       <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(0,82,204,.15),rgba(0,52,154,.1));border:1px solid rgba(0,82,204,.25)">⚡</div><h3>Jira Issues</h3><p>Track assigned Jira tickets with status pills. Update status transitions directly from the widget — no browser needed.</p><span class="ftag">Status transitions</span></div>
       <div class="fcard rv" data-page-break><div class="fico" style="background:linear-gradient(135deg,rgba(232,119,34,.15),rgba(122,50,0,.1));border:1px solid rgba(232,119,34,.25)">📝</div><h3>Smart Notes</h3><p>Inline notepad with drag reorder, reminder bells, and checkbox completion. Your to-do list is always visible.</p><span class="ftag o">With reminders</span></div>
       <div class="fcard rv2"><div class="fico" style="background:linear-gradient(135deg,rgba(0,155,141,.15),rgba(0,75,68,.1));border:1px solid rgba(0,155,141,.25)">🌍</div><h3>World Clock</h3><p>Track two timezones simultaneously. Choose from 26 cities. Auto-updates every second from your system clock.</p><span class="ftag g">26 timezones</span></div>
-      <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(224,30,90,.15),rgba(74,21,75,.18));border:1px solid rgba(224,30,90,.25)">&#128172;</div><h3>Slack Messages</h3><p>See your unread Slack conversations and who they are from, right in the sidebar. Sign in once and stay in the loop without opening another window.</p><span class="ftag">UNREAD COUNT</span></div>
+      <div class="fcard rv3"><div class="fico" style="background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="12.6" width="5" height="11.4" rx="2.5" fill="#E01E5A"/><circle cx="2.6" cy="15.1" r="2.5" fill="#E01E5A"/><rect x="0" y="6.3" width="11.4" height="5" rx="2.5" fill="#36C5F0"/><circle cx="8.9" cy="2.6" r="2.5" fill="#36C5F0"/><rect x="12.5" y="0" width="5" height="11.4" rx="2.5" fill="#2EB67D"/><circle cx="21.4" cy="8.9" r="2.5" fill="#2EB67D"/><rect x="12.6" y="12.5" width="11.4" height="5" rx="2.5" fill="#ECB22E"/><circle cx="15.1" cy="21.4" r="2.5" fill="#ECB22E"/></svg></div><h3>Slack Messages</h3><p>See your unread Slack conversations and who they are from, right in the sidebar. Sign in once and stay in the loop without opening another window.</p><span class="ftag">UNREAD COUNT</span></div>
     </div>
   </div>
 </section>

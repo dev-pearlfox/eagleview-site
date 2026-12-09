@@ -84,7 +84,7 @@ h1.hh{font-size:clamp(48px,9.4vh,82px);margin-bottom:clamp(12px,3vh,28px);}
   .hm .fc2{top:calc(var(--pt) + var(--ph) * .36);left:calc(50% + var(--pw) * .467 + var(--gap));right:auto;bottom:auto;}
   .hm .fc3{top:calc(var(--pt) + var(--ph) * .74);right:calc(50% + var(--pw) * .467 + var(--gap));left:auto;bottom:auto;}
   .hbadge{margin-bottom:14px;padding:6px 14px;font-size:10px;letter-spacing:1.5px;}
-  .hlogo{width:46px;height:46px;margin-bottom:10px;}
+  .hlogo{width:clamp(74px,12.8vh,112px);height:clamp(74px,12.8vh,112px);margin-bottom:clamp(10px,1.8vh,18px);}   /* big on the first screen (owner, 2026-12-08); grows with the screen height */
   h1.hh{font-size:clamp(36px,11vw,50px);letter-spacing:-1.8px;margin-bottom:14px;}
   .hsub{font-size:15px;line-height:1.55;margin-bottom:20px;}
   .hbtns{flex-wrap:nowrap;gap:10px;}

@@ -69,3 +69,29 @@ html:has(#nav.nav-docs){scroll-padding-top:96px;}   /* table-of-contents links m
   #nav.nav-docs .nv{gap:10px;-webkit-mask-image:none;mask-image:none;}
   #nav.nav-docs .nv a{font-size:12px;}
 }
+
+/* Hamburger menu (owner, 2026-12-08: "need three line on header for other topic"). nav-menu.js adds html.nvm and a three-line button; at 1000px and
+   below the menu links (the same .nv element, no copy) become a dropdown under the bar on every page. Without JS none of this applies: the landing
+   page keeps its hidden menu and the document pages keep their row. Desktop (above 1000px) is untouched: the button is hidden there. */
+#nav .nv-btn{display:none;}
+@media (max-width:1000px){
+  html.nvm #nav .nv-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;margin:-4px -8px -4px 0;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  html.nvm #nav .nv-btn span{display:block;width:22px;height:2px;border-radius:2px;background:#9FB3C8;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s,background .2s;}
+  html.nvm #nav .nv-btn:hover span,html.nvm #nav.nv-open .nv-btn span{background:#00E5FF;}
+  html.nvm #nav.nv-open .nv-btn span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  html.nvm #nav.nv-open .nv-btn span:nth-child(2){opacity:0;}
+  html.nvm #nav.nv-open .nv-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  html.nvm #nav .nv-btn:focus-visible{outline:2px solid #00E5FF;outline-offset:2px;}
+
+  /* the dropdown: same links, stacked, big enough to tap; closed = invisible and not focusable */
+  html.nvm #nav .nwrap{flex-wrap:nowrap;}
+  html.nvm #nav .nv,html.nvm #nav.nav-docs .nv{display:flex;flex-direction:column;align-items:stretch;gap:2px;position:absolute;left:auto;right:0;top:calc(100% + 12px);transform:translateY(-8px);
+    width:min(280px,calc(100vw - 36px));padding:8px;overflow:visible;white-space:nowrap;-webkit-mask-image:none;mask-image:none;
+    background:rgba(5,9,22,.995);border:1px solid rgba(0,229,255,.16);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s;}
+  html.nvm #nav.nv-open .nv,html.nvm #nav.nav-docs.nv-open .nv{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1);}
+  html.nvm #nav .nv a{flex:none;display:block;padding:13px 14px;border-radius:10px;font-size:15px;font-weight:500;color:#9FB3C8;}
+  html.nvm #nav .nv a::after{display:none;}
+  html.nvm #nav .nv a:hover,html.nvm #nav .nv a:focus-visible,html.nvm #nav .nv a[aria-current="page"]{background:rgba(0,229,255,.08);color:#00E5FF;}
+}
+@media (prefers-reduced-motion:reduce){html.nvm #nav .nv,html.nvm #nav .nv-btn span{transition:none !important;}}
