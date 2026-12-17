@@ -455,8 +455,8 @@ function questionsVersionKey() {
 
 function questionsUrlFor(version) {
   return version === CURRENT_VERSION
-    ? 'https://newmantech.in/eagleview/testcase/'
-    : `https://newmantech.in/eagleview/testcase/archive/${version}.html`;
+    ? 'index.html'
+    : `archive/${version}.html`;   // relative: always this site's own pages, never an old domain
 }
 
 async function loadQuestions(version) {
@@ -470,7 +470,7 @@ async function loadQuestions(version) {
   } catch (e) {
     // No archive exists for this version (e.g. it predates the archive-on-replace
     // process) — fall back to the live page rather than showing nothing at all.
-    html = await fetch('https://newmantech.in/eagleview/testcase/').then(r => r.text());
+    html = await fetch('index.html').then(r => r.text());
   }
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const map = {};
