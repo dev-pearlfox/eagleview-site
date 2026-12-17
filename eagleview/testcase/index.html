@@ -924,6 +924,23 @@ body[data-submitted] #submit-banner{display:none!important}
   </div>
 </div>
 
+<!-- List Scroll and Fade -->
+<div class="section" id="s16">
+  <div class="sec-header" onclick="toggleSection('s16')">
+    <span class="sec-num">19</span><span class="sec-title">List Scroll and Fade</span>
+    <span class="sec-badge" id="s16-badge"></span><span class="sec-chevron">&#9662;</span>
+  </div>
+  <div class="sec-body" id="s16-body">
+    <div class="tc" data-id="TC-258"><span class="tc-id">TC-258</span><span class="tc-desc">When there are more rows than fit in the panel, a soft fade that gently pulses shows at the bottom of the list, in Main view and in Settings mode</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-259"><span class="tc-id">TC-259</span><span class="tc-desc">After you scroll down a little, a fade also shows at the top of the list. At the very end of the list the bottom fade is gone, and back at the very top the top fade is gone</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-260"><span class="tc-id">TC-260</span><span class="tc-desc">The fades appear or disappear by themselves when the list gets longer or shorter (for example a dropdown opens or rows are added), without you scrolling</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-261"><span class="tc-id">TC-261</span><span class="tc-desc">The main list shows no scrollbar in Main view or in Settings mode, but the mouse wheel and the trackpad still scroll it</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-262"><span class="tc-id">TC-262</span><span class="tc-desc">The To Do and Meetings dropdowns behave like the Mail dropdown (TC-153 to TC-155): at most about 250 px tall, they scroll when the list is longer, show no scrollbar, show a fade at the bottom while more is hidden, and a fade at the top once you have scrolled down</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-263"><span class="tc-id">TC-263</span><span class="tc-desc">In Settings mode, when you open a panel that would hang below the bottom of the list (for example Quick Links, Water, Jira Boards, Slack or Announcement), the list scrolls down smoothly a fraction of a second after the panel opens, just far enough to show it. If the panel already fits, the list does not scroll</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+    <div class="tc" data-id="TC-264"><span class="tc-id">TC-264</span><span class="tc-desc">In Main view, opening the Notes dropdown scrolls the list the same way when the dropdown would be cut off at the bottom. The row above Notes stays visible</span><div class="tc-btns"><button class="tc-btn pass" data-val="pass">Pass</button><button class="tc-btn fail" data-val="fail">Fail</button><button class="tc-btn nt" data-val="nt">Not Tested</button><button class="tc-btn skip" data-val="skip">N/A</button></div></div>
+  </div>
+</div>
+
 </main>
 
 <script>
