@@ -53,3 +53,8 @@ create policy "public can update dev status"
   on public.eagleview_qa_dev_status for update
   using (true)
   with check (true);
+
+-- Table rights for the public key. Some projects (e.g. the license project) do not grant these by default.
+-- Still no delete for anyone with the public key.
+grant select, insert on public.eagleview_qa to anon;
+grant select, insert, update on public.eagleview_qa_dev_status to anon;
